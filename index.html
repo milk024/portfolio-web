@@ -75,7 +75,7 @@
     <div class="stack">
       <div class="layer"><p class="layer-name">Platform</p><p class="layer-items">Kubernetes · Helm · Calico · MetalLB · Envoy Gateway (Gateway API) · KServe · vLLM · llm-d</p><p class="layer-where">운영 중</p></div>
       <div class="layer"><p class="layer-name">Delivery</p><p class="layer-items">Jenkins (Kaniko) · ArgoCD · Gitea Registry · Terraform</p><p class="layer-where">운영 중</p></div>
-      <div class="layer"><p class="layer-name">Observability</p><p class="layer-items">Prometheus · Alertmanager · dcgm-exporter · 자체 대시보드 (socket.io)</p><p class="layer-where">운영 중</p></div>
+      <div class="layer"><p class="layer-name">Observability</p><p class="layer-items">Prometheus · Alertmanager · NVIDIA GPU Operator (DCGM Exporter) · 자체 대시보드 (socket.io)</p><p class="layer-where">운영 중</p></div>
       <div class="layer"><p class="layer-name">Application</p><p class="layer-items">Node.js · Express · React · Java (Spring Boot) · Python · PyTorch · Y.js · MediaSoup</p><p class="layer-where">프로젝트</p></div>
       <div class="layer"><p class="layer-name">Data</p><p class="layer-items">PostgreSQL · pgvector · MS SQL · AWS S3</p><p class="layer-where">프로젝트</p></div>
       <div class="layer"><p class="layer-name">Cloud</p><p class="layer-items">AWS (Solutions Architect – Associate) · Azure</p><p class="layer-where">자격·학습</p></div>
@@ -292,7 +292,7 @@
         <button role="tab" id="tab-dash" aria-selected="true" aria-controls="shot" data-src="assets/dashboard.png" data-cap="대시보드: 파드·배포·네임스페이스·경고 이벤트 요약과 리소스 사용량 Top 5">대시보드</button>
         <button role="tab" id="tab-deploy" aria-selected="false" aria-controls="shot" data-src="assets/deploy-status.png" data-cap="배포 상태: ArgoCD Sync·Health와 '빌드 대비'. 배포된 이미지 태그(커밋 SHA)를 최근 성공 빌드와 비교해 push가 어느 단계에서 멈췄는지 보여줍니다">배포 상태</button>
         <button role="tab" id="tab-build" aria-selected="false" aria-controls="shot" data-src="assets/builds.png" data-cap="빌드: Jenkins 빌드 대상 앱 전체의 최근 빌드와 성공 이력을 웹훅으로 실시간 반영">빌드</button>
-        <button role="tab" id="tab-gpu" aria-selected="false" aria-controls="shot" data-src="assets/monitoring-gpu.png" data-cap="GPU 모니터링: GPU별 사용률과 할당된 파드 매핑 (DCGM exporter + PromQL)">GPU</button>
+        <button role="tab" id="tab-gpu" aria-selected="false" aria-controls="shot" data-src="assets/monitoring-gpu.png" data-cap="GPU 모니터링: GPU별 사용률과 할당된 파드 매핑 (GPU Operator DCGM Exporter + PromQL)">GPU</button>
         <button role="tab" id="tab-pod" aria-selected="false" aria-controls="shot" data-src="assets/pod-related.png" data-cap="Pod 상세: 소유 체인·Service·HTTPRoute·ConfigMap·Secret(이름만)·PVC와 직전 크래시 로그">Pod 진단</button>
         <button role="tab" id="tab-logs" aria-selected="false" aria-controls="shot" data-src="assets/pod-logs.png" data-cap="Pod 로그: 에러만 보기 · 직전 컨테이너 · 검색 · 받기">Pod 로그</button>
         <button role="tab" id="tab-yaml" aria-selected="false" aria-controls="shot" data-src="assets/namespace-yaml.png" data-cap="네임스페이스 YAML: 조회는 모든 네임스페이스, 수정은 개발 서비스만. ArgoCD가 관리하는 리소스는 읽기 전용이고 Secret은 다루지 않습니다">YAML 편집</button>
