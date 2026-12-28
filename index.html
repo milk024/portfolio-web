@@ -19,9 +19,10 @@
       <a href="#stack"><b>S-01</b> 기술</a>
       <a href="#record"><b>S-02</b> 이력</a>
       <a href="#infra"><b>S-03</b> 인프라</a>
-      <a href="#cmyk"><b>S-04</b> CMYK</a>
-      <a href="#timoa"><b>S-05</b> TIMOA</a>
-      <a href="#principles"><b>S-06</b> 원칙</a>
+      <a href="#kdt"><b>S-04</b> AWS·EKS</a>
+      <a href="#cmyk"><b>S-05</b> CMYK</a>
+      <a href="#timoa"><b>S-06</b> TIMOA</a>
+      <a href="#principles"><b>S-07</b> 원칙</a>
     </nav>
   </div>
 </header>
@@ -303,7 +304,7 @@
       </figure>
     </div>
 
-    <h3 class="sub">대표 의사결정 <span class="sub-note">53건 중 · 확정 28 · 제안 2 · 대기 15</span></h3>
+    <h3 class="sub">대표 의사결정 <span class="sub-note">53건 중 · 확정 29 · 부분 확정 7 · 제안 2 · 대기 15</span></h3>
     <ul class="adr-list">
       <li><span class="adr-no">007</span><p><b>Ingress 대신 Gateway API (Envoy Gateway)</b>네임스페이스 공용 Gateway를 재사용해 LB IP 절약</p></li>
       <li><span class="adr-no">014</span><p><b>개발자 권한은 네임스페이스 범위 Role만</b>사업 간 권한 격리, ClusterRole 미사용, Secret 조회 불가</p></li>
@@ -326,11 +327,139 @@
   </div>
 </section>
 
-<!-- ============ S-04 CMYK ============ -->
-<section class="sheet" id="cmyk">
+<!-- ============ S-04 KDT ============ -->
+<section class="sheet" id="kdt">
   <div class="wrap">
     <header class="sheet-head">
       <p class="sheet-no">S-04</p>
+      <div>
+        <h2>EC2 3-Tier에서 EKS GitOps · 멀티클라우드까지</h2>
+        <p class="sheet-sub sheet-sub--wide">비트 클라우드 6기 AWS 3팀 · 같은 서비스를 EC2 → 컨테이너 → Kubernetes → EKS + Azure DR로 세 단계에 걸쳐 고도화</p>
+      </div>
+      <dl class="meta">
+        <div><dt>기간</dt><dd>2026.10 – 진행 중</dd></div>
+        <div><dt>역할</dt><dd>팀장 · GitOps/FinOps</dd></div>
+        <div><dt>구성</dt><dd>팀 6인 → 개인 → 팀 6인</dd></div>
+      </dl>
+    </header>
+
+    <div class="big-nums">
+      <div><p class="bn">541.7<small>RPS</small></p><p>피크 유지 중 WAS·WEB·DB·AZ 장애 순차 주입 · p95 256ms · RPO 0<br><span>중간 · 부하·장애 시험 직접 수행 · 시연 영상 제작</span></p></div>
+      <div><p class="bn">4<small>단계</small></p><p>로컬 → Docker → kubeadm → EKS, 같은 시나리오로 모두 통과<br><span>개인 · scenario.sh S1–S9 · RDS failover 후에도 통과</span></p></div>
+      <div><p class="bn">80<small>%</small></p><p>인프라 저장소 커밋 중 본인 비중<br><span>최종 · aws-3-terraform 약 186건 중 149건</span></p></div>
+    </div>
+
+    <h3 class="sub">세 단계로 본 변화</h3>
+    <div class="scroll-x">
+      <table class="compare stages">
+        <thead><tr><th scope="col">항목</th><th scope="col">① 중간 <span class="tag">팀</span></th><th scope="col">② 개인 <span class="tag solo">개인</span></th><th scope="col">③ 최종 <span class="tag">팀</span> 진행 중</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">기간</th><td>2026.10.19 – 11.02</td><td>2026.11.09 – 11.23</td><td>2026.12.16 – 2027.01.18</td></tr>
+          <tr><th scope="row">실행 환경</th><td>EC2 + ASG (AZ당 1대 이상 · 요청 수 기준 확장)</td><td>로컬 → Docker → kubeadm (Calico) → EKS Auto Mode</td><td>EKS + Azure DR (Pilot Light)</td></tr>
+          <tr><th scope="row">진입점</th><td>ALB → Apache → Internal ALB</td><td>Envoy Gateway (Gateway API) · Route53 Alias → NLB</td><td>Envoy Gateway</td></tr>
+          <tr><th scope="row">배포 · 운영</th><td>SSM · CloudWatch · AWS Backup</td><td>Helm · 배포 저장소 분리</td><td>GitHub Actions (OIDC · Trivy · ECR) → 배포 저장소 → ArgoCD sync-wave</td></tr>
+          <tr><th scope="row">IaC</th><td>—</td><td>Terraform</td><td>Terraform AWS · Azure, 6개 영역 state 분리, Actions로만 apply</td></tr>
+          <tr><th scope="row">데이터 · 비밀</th><td>RDS Multi-AZ</td><td>RDS Multi-AZ + RDS Proxy, IRSA IAM 토큰 접속</td><td>RDS Proxy · Redis 세션 · External Secrets</td></tr>
+          <tr><th scope="row">검증</th><td>k6 급증 + 장애 주입 67분 · 장애별 영향 31–48초 · RPO 0</td><td>단계마다 같은 S1–S9 시나리오</td><td>DR RTO/RPO 목표로 설계 · 훈련 예정</td></tr>
+          <tr><th scope="row">내가 한 일</th><td>팀장 · IAM 설계 · 장애 전환 설계 · 부하·장애 시험 수행과 개선 (실패율 54.2% → 1.23%) · 시연 영상</td><td>전 과정 1인 · ADR 24건 · 트러블슈팅 23건</td><td>팀장 · GitOps/FinOps · Terraform 파이프라인 · 배포 저장소</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">최종 구조 <span class="sub-note">진행 중 · 설계 기준</span></h3>
+    <figure class="diagram">
+      <div class="scroll-x">
+        <svg viewBox="0 0 960 330" role="img" aria-label="최종 프로젝트 GitOps 배포 흐름과 AWS · Azure 구성도">
+          <defs>
+            <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+          </defs>
+          <g class="grp"><rect x="16" y="16" width="420" height="140"/><text x="28" y="34" class="grp-label">GitOps · 배포</text></g>
+          <g class="box"><rect x="32" y="56" width="110" height="56"/><text x="87" y="80">web · was</text><text x="87" y="97" class="t-s">앱 저장소</text></g>
+          <g class="box mine"><rect x="170" y="56" width="120" height="56"/><text x="230" y="80">GitHub Actions</text><text x="230" y="97" class="t-s">OIDC · Trivy · ECR</text></g>
+          <g class="box mine"><rect x="318" y="56" width="104" height="56"/><text x="370" y="80">aws-3-deploy</text><text x="370" y="97" class="t-s">이미지 태그</text></g>
+
+          <g class="grp"><rect x="16" y="190" width="420" height="124"/><text x="28" y="208" class="grp-label">IaC</text></g>
+          <g class="box mine"><rect x="32" y="226" width="390" height="72"/><text x="227" y="254">aws-3-terraform</text><text x="227" y="272" class="t-s">AWS · Azure 6개 영역 state 분리 · Actions로만 apply</text></g>
+
+          <rect x="480" y="16" width="464" height="200" class="frame"/>
+          <text x="496" y="38" class="frame-label">AWS · EKS</text>
+          <g class="box accent"><rect x="496" y="56" width="120" height="56"/><text x="556" y="80">ArgoCD</text><text x="556" y="97" class="t-s">sync-wave</text></g>
+          <g class="box"><rect x="640" y="56" width="132" height="56"/><text x="706" y="80">Envoy Gateway</text><text x="706" y="97" class="t-s">web · was Pod</text></g>
+          <g class="box store"><rect x="796" y="56" width="132" height="56"/><text x="862" y="80">RDS Proxy</text><text x="862" y="97" class="t-s">RDS Multi-AZ</text></g>
+          <g class="box"><rect x="640" y="136" width="132" height="56"/><text x="706" y="160">External Secrets</text><text x="706" y="177" class="t-s">Secrets Manager</text></g>
+          <g class="box store"><rect x="796" y="136" width="132" height="56"/><text x="862" y="160">Redis</text><text x="862" y="177" class="t-s">세션</text></g>
+          <g class="box warn"><rect x="480" y="244" width="464" height="70"/><text x="712" y="272" class="warn-t">Azure DR · Pilot Light</text><text x="712" y="292" class="t-s">RTO/RPO 목표로 설계 · 전환 훈련 예정</text></g>
+
+          <g class="edge">
+            <path d="M142 84 H168" marker-end="url(#ah3)"/>
+            <path d="M290 84 H316" marker-end="url(#ah3)"/>
+            <path d="M422 84 H494" marker-end="url(#ah3)" class="sync"/>
+            <path d="M616 84 H638" marker-end="url(#ah3)"/>
+            <path d="M772 84 H794" marker-end="url(#ah3)"/>
+            <path d="M422 262 H460 V280 H478" marker-end="url(#ah3)" class="dash"/>
+            <path d="M460 262 V150 H478" marker-end="url(#ah3)" class="dash"/>
+          </g>
+          <text x="458" y="76" class="edge-label acc mid">sync</text>
+          <text x="940" y="236" class="legend lg-r"><tspan class="lg-mine">■</tspan> 직접 담당</text>
+        </svg>
+      </div>
+      <figcaption>앱 저장소에 push하면 Actions가 OIDC로 AWS에 접속해 이미지를 스캔·푸시하고 배포 저장소의 태그만 올립니다. 클러스터 반영은 ArgoCD가 맡고, 인프라 변경도 Terraform 파이프라인으로만 들어갑니다.</figcaption>
+    </figure>
+
+    <h3 class="sub">트러블슈팅 <span class="sub-note">개인 단계 · 23건 중</span></h3>
+    <article class="incident">
+      <header class="inc-head">
+        <p class="inc-tag">TS-K8S-08 · 해결</p>
+        <h4>replica 2 롤링 업데이트인데도 Pod 교체 순간 요청 실패</h4>
+        <p class="inc-meta">0.2초 간격 probe 기준 · 롤링 업데이트 2건 (000) · worker drain 6건 (000 ×5 · 502 ×1)</p>
+      </header>
+      <div class="inc-body">
+        <div class="inc-col">
+          <p class="inc-label">원인 추적</p>
+          <ol class="trace">
+            <li>실패는 새 Pod 기동 중이 아니라 이전 Pod가 Terminating일 때만 발생</li>
+            <li>readiness probe는 준비 전 Pod를 막아 주지만, 종료되는 Pod는 막지 않음</li>
+            <li>SIGTERM과 Endpoint 제거가 동시에 시작돼, iptables 반영 전에 컨테이너가 먼저 내려감</li>
+            <li>000은 연결 자체가 끊긴 경우, 502는 nginx가 이미 내려간 was로 프록시한 경우</li>
+          </ol>
+        </div>
+        <div class="inc-col">
+          <p class="inc-label">해결 · 재발 방지</p>
+          <ul class="fix">
+            <li><code>preStop sleep 10s</code> + <code>terminationGracePeriodSeconds 40</code>으로 Endpoint 반영 지연을 덮음 <span class="adr">ADR-016</span></li>
+            <li>rollout restart · helm upgrade · drain · 잘못된 이미지 롤백 네 경우 모두 실패 0건</li>
+            <li>PDB는 was · web만 minAvailable 1, 분산은 topologySpread <span class="adr">ADR-017 · 018</span></li>
+          </ul>
+          <p class="lesson">배포 성공 여부는 롤아웃 상태가 아니라 요청 실패 건수로 판단한다.</p>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="sub">대표 의사결정 <span class="sub-note">개인 단계 ADR 24건 중</span></h3>
+    <ul class="adr-list">
+      <li><span class="adr-no">008</span><p><b>단계 공통 검증 시나리오 (scenario.sh)</b>로컬 · Docker · kubeadm · EKS를 같은 S1–S9 기준으로 판정</p></li>
+      <li><span class="adr-no">009</span><p><b>EKS WAS → RDS Proxy IAM 인증</b>IRSA 토큰으로 접속, DB 비밀번호는 Secrets Manager에 두고 Proxy만 읽음</p></li>
+      <li><span class="adr-no">015</span><p><b>Gateway API (Envoy Gateway) 단일 진입점</b>NodePort + externalTrafficPolicy Local</p></li>
+      <li><span class="adr-no">020</span><p><b>앱별 전용 ServiceAccount, API 토큰 마운트 끄기</b>PSA restricted · 숫자 UID non-root 실행과 함께 적용</p></li>
+      <li><span class="adr-no">022</span><p><b>EKS Auto Mode</b>관리형 노드 그룹 대신 선택</p></li>
+      <li><span class="adr-no">023</span><p><b>로그는 EFS RWX PVC + subPathExpr</b>Pod별 디렉터리로 분리 저장</p></li>
+    </ul>
+
+    <h3 class="sub">저장소</h3>
+    <ul class="repos">
+      <li><a href="https://github.com/kdt-6-aws-3"><b>kdt-6-aws-3</b><span>중간 프로젝트 · 개인 단계 (container · k8s-deploy · k8s-terraform)</span><i>EC2 · Docker · K8s</i></a></li>
+      <li><a href="https://github.com/aws-3-final-project/aws-3-terraform"><b>aws-3-terraform</b><span>AWS · Azure 인프라 IaC · Actions 워크플로 · 본인 커밋 약 80%</span><i>Terraform</i></a></li>
+      <li><a href="https://github.com/aws-3-final-project/aws-3-deploy"><b>aws-3-deploy</b><span>ArgoCD 배포 저장소 · sync-wave</span><i>Helm · ArgoCD</i></a></li>
+      <li><a href="https://github.com/aws-3-final-project"><b>aws-3-final-project</b><span>최종 프로젝트 · web · was · deploy · terraform</span><i>EKS · Azure</i></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ S-05 CMYK ============ -->
+<section class="sheet" id="cmyk">
+  <div class="wrap">
+    <header class="sheet-head">
+      <p class="sheet-no">S-05</p>
       <div>
         <h2>CMYK Grayspot Detection System</h2>
         <p class="sheet-sub">HP 산학협력 · CMYK 인쇄물의 Grayspot 결함을 Level 0–5로 분류하는 AI 탐지 시스템</p>
@@ -378,11 +507,11 @@
   </div>
 </section>
 
-<!-- ============ S-05 TIMOA ============ -->
+<!-- ============ S-06 TIMOA ============ -->
 <section class="sheet" id="timoa">
   <div class="wrap">
     <header class="sheet-head">
-      <p class="sheet-no">S-05</p>
+      <p class="sheet-no">S-06</p>
       <div>
         <h2>T.I.M.O.A 코딩 협업 플랫폼</h2>
         <p class="sheet-sub sheet-sub--wide">우송 비트 고급 과정 · VS Live Share, Notion, Slack, Discord를 하나로 묶은 실시간 협업 데스크탑 앱</p>
@@ -464,11 +593,11 @@
   </div>
 </section>
 
-<!-- ============ S-06 PRINCIPLES ============ -->
+<!-- ============ S-07 PRINCIPLES ============ -->
 <section class="sheet" id="principles">
   <div class="wrap">
     <header class="sheet-head simple">
-      <p class="sheet-no">S-06</p>
+      <p class="sheet-no">S-07</p>
       <h2>일하는 원칙</h2>
     </header>
     <div class="principles">

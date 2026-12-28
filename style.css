@@ -383,6 +383,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .copy:hover { border-color: var(--bg); }
 .foot-meta { font-size: 11px; line-height: 1.8; opacity: .65; text-align: right; }
 
+/* ===== KDT stages ===== */
+.tag { display: inline-block; font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; letter-spacing: .04em; padding: 1px 6px; margin: 0 2px; border: 1px solid var(--ink-2); color: var(--ink-2); vertical-align: 1px; }
+.tag.solo { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.compare.stages { min-width: 860px; }
+.compare.stages td { width: 29%; color: var(--ink); }
+.compare.stages thead th { color: var(--ink); }
+
 /* ===== Reveal ===== */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
