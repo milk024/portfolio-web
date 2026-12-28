@@ -346,7 +346,7 @@
     <div class="big-nums">
       <div><p class="bn">541.7<small>RPS</small></p><p>피크 유지 중 WAS·WEB·DB·AZ 장애 순차 주입 · p95 256ms · RPO 0<br><span>중간 · 부하·장애 시험 직접 수행 · 시연 영상 제작</span></p></div>
       <div><p class="bn">4<small>단계</small></p><p>로컬 → Docker → kubeadm → EKS, 같은 시나리오로 모두 통과<br><span>개인 · scenario.sh S1–S9 · RDS failover 후에도 통과</span></p></div>
-      <div><p class="bn">80<small>%</small></p><p>인프라 저장소 커밋 중 본인 비중<br><span>최종 · aws-3-terraform 약 186건 중 149건</span></p></div>
+      <div><p class="bn">12<small>스택</small></p><p>AWS · Azure 인프라를 스택별 state로 분리, PR plan → 승인 → apply로만 변경<br><span>최종 · aws-3-terraform · 브랜치 전략 · CODEOWNERS · 워크플로 직접 설계</span></p></div>
     </div>
 
     <h3 class="sub">세 단계로 본 변화</h3>
@@ -470,7 +470,7 @@
     <h3 class="sub">저장소</h3>
     <ul class="repos">
       <li><a href="https://github.com/kdt-6-aws-3"><b>kdt-6-aws-3</b><span>중간 프로젝트 · 개인 단계 (container · k8s-deploy · k8s-terraform)</span><i>EC2 · Docker · K8s</i></a></li>
-      <li><a href="https://github.com/aws-3-final-project/aws-3-terraform"><b>aws-3-terraform</b><span>AWS · Azure 인프라 IaC · Actions 워크플로 · 본인 커밋 약 80%</span><i>Terraform</i></a></li>
+      <li><a href="https://github.com/aws-3-final-project/aws-3-terraform"><b>aws-3-terraform</b><span>AWS · Azure 인프라 IaC · 스택별 plan → 승인 → apply 워크플로</span><i>Terraform</i></a></li>
       <li><a href="https://github.com/aws-3-final-project/aws-3-deploy"><b>aws-3-deploy</b><span>ArgoCD 배포 저장소 · web · was · Redis · Gateway · 모니터링 스택</span><i>Helm · ArgoCD</i></a></li>
       <li><a href="https://github.com/aws-3-final-project/aws-3-was"><b>aws-3-was</b><span>Spring Boot API · Redis 세션 · CI (Gradle 테스트 · Trivy · ECR · ACR)</span><i>Java · Actions</i></a></li>
       <li><a href="https://github.com/aws-3-final-project/aws-3-web"><b>aws-3-web</b><span>React SPA + Nginx · CI (빌드 · Trivy · ECR · ACR)</span><i>React · Actions</i></a></li>
