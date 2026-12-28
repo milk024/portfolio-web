@@ -355,101 +355,125 @@
         <thead><tr><th scope="col">항목</th><th scope="col">① 중간 <span class="tag">팀</span></th><th scope="col">② 개인 <span class="tag solo">개인</span></th><th scope="col">③ 최종 <span class="tag">팀</span> 진행 중</th></tr></thead>
         <tbody>
           <tr><th scope="row">기간</th><td>2026.10.19 – 11.02</td><td>2026.11.09 – 11.23</td><td>2026.12.16 – 2027.01.18</td></tr>
-          <tr><th scope="row">실행 환경</th><td>EC2 + ASG (AZ당 1대 이상 · 요청 수 기준 확장)</td><td>로컬 → Docker → kubeadm (Calico) → EKS Auto Mode</td><td>EKS + Azure DR (Pilot Light)</td></tr>
-          <tr><th scope="row">진입점</th><td>ALB → Apache → Internal ALB</td><td>Envoy Gateway (Gateway API) · Route53 Alias → NLB</td><td>Envoy Gateway</td></tr>
-          <tr><th scope="row">배포 · 운영</th><td>SSM · CloudWatch · AWS Backup</td><td>Helm · 배포 저장소 분리</td><td>GitHub Actions (OIDC · Trivy · ECR) → 배포 저장소 → ArgoCD sync-wave</td></tr>
-          <tr><th scope="row">IaC</th><td>—</td><td>Terraform</td><td>Terraform AWS · Azure, 6개 영역 state 분리, Actions로만 apply</td></tr>
-          <tr><th scope="row">데이터 · 비밀</th><td>RDS Multi-AZ</td><td>RDS Multi-AZ + RDS Proxy, IRSA IAM 토큰 접속</td><td>RDS Proxy · Redis 세션 · External Secrets</td></tr>
+          <tr><th scope="row">실행 환경</th><td>EC2 + ASG (AZ당 1대 이상 · 요청 수 기준 확장)</td><td>로컬 → Docker → kubeadm (Calico) → EKS Auto Mode</td><td>EKS Auto Mode (워크로드 AZ a · b, 모니터링 AZ c 분리) + Azure AKS DR (Pilot Light · 구축 중)</td></tr>
+          <tr><th scope="row">진입점</th><td>ALB → Apache → Internal ALB</td><td>Envoy Gateway (Gateway API) · Route53 Alias → NLB</td><td>Route 53 → NLB → Envoy Gateway (TLS 종료 · /api 요청 제한)</td></tr>
+          <tr><th scope="row">배포 · 운영</th><td>SSM · CloudWatch · AWS Backup</td><td>Helm · 배포 저장소 분리</td><td>구축 완료: GitHub Actions (테스트 · Trivy · GHCR → ECR · ACR, OIDC) → aws-3-deploy → ArgoCD App of Apps · sync-wave</td></tr>
+          <tr><th scope="row">IaC</th><td>—</td><td>Terraform</td><td>Terraform AWS · Azure 6개 스택 state 분리, PR plan → 승인 → Actions apply</td></tr>
+          <tr><th scope="row">데이터 · 비밀</th><td>RDS Multi-AZ</td><td>RDS Multi-AZ + RDS Proxy, IRSA IAM 토큰 접속</td><td>RDS Proxy (IAM 인증) · Redis (Spring Session) · External Secrets</td></tr>
+          <tr><th scope="row">관측성</th><td>CloudWatch</td><td>로그 EFS PVC (ADR-023)</td><td>kube-prometheus-stack (Prometheus · Grafana · Alertmanager → Slack) · Fluent Bit → Loki (S3)</td></tr>
           <tr><th scope="row">검증</th><td>k6 급증 + 장애 주입 67분 · 장애별 영향 31–48초 · RPO 0</td><td>단계마다 같은 S1–S9 시나리오</td><td>DR RTO/RPO 목표로 설계 · 훈련 예정</td></tr>
-          <tr><th scope="row">내가 한 일</th><td>팀장 · IAM 설계 · 장애 전환 설계 · 부하·장애 시험 수행과 개선 (실패율 54.2% → 1.23%) · 시연 영상</td><td>전 과정 1인 · ADR 24건 · 트러블슈팅 23건</td><td>팀장 · GitOps/FinOps · Terraform 파이프라인 · 배포 저장소</td></tr>
+          <tr><th scope="row">내가 한 일</th><td>팀장 · IAM 설계 · 장애 전환 설계 · 부하·장애 시험 수행과 개선 (실패율 54.2% → 1.23%) · 시연 영상</td><td>전 과정 1인 · ADR 24건 · 트러블슈팅 23건</td><td>팀장 · 전체 구조 설계 · 앱 CI 파이프라인 · aws-3-deploy (ArgoCD · Gateway · Redis) · Terraform 파이프라인</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 class="sub">최종 구조 <span class="sub-note">진행 중 · 설계 기준</span></h3>
+    <h3 class="sub">최종 구조 <span class="sub-note">GitOps · 모니터링 구축 완료 · Azure DR 구축 중</span></h3>
     <figure class="diagram">
       <div class="scroll-x">
-        <svg viewBox="0 0 960 330" role="img" aria-label="최종 프로젝트 GitOps 배포 흐름과 AWS · Azure 구성도">
+        <svg viewBox="0 0 960 490" role="img" aria-label="최종 프로젝트 CI/CD · GitOps 흐름, EKS 구성과 모니터링 스택, Azure DR">
           <defs>
             <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
           </defs>
-          <g class="grp"><rect x="16" y="16" width="420" height="140"/><text x="28" y="34" class="grp-label">GitOps · 배포</text></g>
-          <g class="box"><rect x="32" y="56" width="110" height="56"/><text x="87" y="80">web · was</text><text x="87" y="97" class="t-s">앱 저장소</text></g>
-          <g class="box mine"><rect x="170" y="56" width="120" height="56"/><text x="230" y="80">GitHub Actions</text><text x="230" y="97" class="t-s">OIDC · Trivy · ECR</text></g>
-          <g class="box mine"><rect x="318" y="56" width="104" height="56"/><text x="370" y="80">aws-3-deploy</text><text x="370" y="97" class="t-s">이미지 태그</text></g>
+          <g class="grp"><rect x="16" y="16" width="420" height="176"/><text x="28" y="34" class="grp-label">CI/CD · GitOps</text></g>
+          <g class="box mine"><rect x="32" y="56" width="110" height="56"/><text x="87" y="80">aws-3-web</text><text x="87" y="97" class="t-s">aws-3-was</text></g>
+          <g class="box mine"><rect x="170" y="56" width="120" height="56"/><text x="230" y="80">GitHub Actions</text><text x="230" y="97" class="t-s">테스트 · Trivy</text></g>
+          <g class="box mine"><rect x="318" y="56" width="104" height="56"/><text x="370" y="80">aws-3-deploy</text><text x="370" y="97" class="t-s">image.tag 커밋</text></g>
+          <g class="box store"><rect x="170" y="128" width="120" height="50"/><text x="230" y="149">GHCR → ECR · ACR</text><text x="230" y="165" class="t-s">OIDC · 불변 태그</text></g>
 
-          <g class="grp"><rect x="16" y="190" width="420" height="124"/><text x="28" y="208" class="grp-label">IaC</text></g>
-          <g class="box mine"><rect x="32" y="226" width="390" height="72"/><text x="227" y="254">aws-3-terraform</text><text x="227" y="272" class="t-s">AWS · Azure 6개 영역 state 분리 · Actions로만 apply</text></g>
+          <g class="grp"><rect x="16" y="216" width="420" height="110"/><text x="28" y="234" class="grp-label">IaC</text></g>
+          <g class="box mine"><rect x="32" y="250" width="390" height="60"/><text x="227" y="275">aws-3-terraform</text><text x="227" y="293" class="t-s">AWS · Azure 6개 스택 · PR plan → 승인 → apply</text></g>
 
-          <rect x="480" y="16" width="464" height="200" class="frame"/>
-          <text x="496" y="38" class="frame-label">AWS · EKS</text>
-          <g class="box accent"><rect x="496" y="56" width="120" height="56"/><text x="556" y="80">ArgoCD</text><text x="556" y="97" class="t-s">sync-wave</text></g>
-          <g class="box"><rect x="640" y="56" width="132" height="56"/><text x="706" y="80">Envoy Gateway</text><text x="706" y="97" class="t-s">web · was Pod</text></g>
-          <g class="box store"><rect x="796" y="56" width="132" height="56"/><text x="862" y="80">RDS Proxy</text><text x="862" y="97" class="t-s">RDS Multi-AZ</text></g>
-          <g class="box"><rect x="640" y="136" width="132" height="56"/><text x="706" y="160">External Secrets</text><text x="706" y="177" class="t-s">Secrets Manager</text></g>
-          <g class="box store"><rect x="796" y="136" width="132" height="56"/><text x="862" y="160">Redis</text><text x="862" y="177" class="t-s">세션</text></g>
-          <g class="box warn"><rect x="480" y="244" width="464" height="70"/><text x="712" y="272" class="warn-t">Azure DR · Pilot Light</text><text x="712" y="292" class="t-s">RTO/RPO 목표로 설계 · 전환 훈련 예정</text></g>
+          <rect x="480" y="16" width="464" height="378" class="frame"/>
+          <text x="496" y="38" class="frame-label">AWS · EKS Auto Mode</text>
+          <g class="box accent"><rect x="496" y="56" width="120" height="56"/><text x="556" y="80">ArgoCD</text><text x="556" y="97" class="t-s">App of Apps</text></g>
+          <g class="box"><rect x="640" y="56" width="132" height="56"/><text x="706" y="80">Envoy Gateway</text><text x="706" y="97" class="t-s">NLB · TLS 종료</text></g>
+          <g class="box"><rect x="796" y="56" width="132" height="56"/><text x="862" y="80">WEB · WAS</text><text x="862" y="97" class="t-s">워크로드 노드 a · b</text></g>
+          <g class="box"><rect x="496" y="136" width="120" height="56"/><text x="556" y="160">External Secrets</text><text x="556" y="177" class="t-s">Secrets Manager</text></g>
+          <g class="box mine"><rect x="640" y="136" width="132" height="56"/><text x="706" y="160">Redis</text><text x="706" y="177" class="t-s">Spring Session</text></g>
+          <g class="box store"><rect x="796" y="136" width="132" height="56"/><text x="862" y="160">RDS Proxy</text><text x="862" y="177" class="t-s">IAM 인증 · Multi-AZ</text></g>
+
+          <g class="grp"><rect x="490" y="212" width="444" height="170"/><text x="502" y="230" class="grp-label">모니터링 노드 (AZ c · taint) · kube-prometheus-stack</text></g>
+          <g class="box"><rect x="502" y="244" width="114" height="52"/><text x="559" y="266">Fluent Bit</text><text x="559" y="282" class="t-s">로그 수집</text></g>
+          <g class="box store"><rect x="640" y="244" width="132" height="52"/><text x="706" y="266">Loki</text><text x="706" y="282" class="t-s">S3 · 15일</text></g>
+          <g class="box"><rect x="796" y="244" width="126" height="52"/><text x="859" y="266">Grafana</text><text x="859" y="282" class="t-s">LogQL · PromQL</text></g>
+          <g class="box"><rect x="502" y="316" width="114" height="52"/><text x="559" y="338">Prometheus</text><text x="559" y="354" class="t-s">EBS · 15일</text></g>
+          <g class="box"><rect x="640" y="316" width="132" height="52"/><text x="706" y="338">Alertmanager</text><text x="706" y="354" class="t-s">중복 제거</text></g>
+          <g class="box store"><rect x="796" y="316" width="126" height="52"/><text x="859" y="338">Slack</text><text x="859" y="354" class="t-s">배포 · 장애 알림</text></g>
+
+          <g class="box warn"><rect x="480" y="414" width="464" height="60"/><text x="712" y="440" class="warn-t">Azure AKS DR · Pilot Light</text><text x="712" y="458" class="t-s">같은 aws-3-deploy를 ArgoCD로 sync · MySQL Flexible · 구축 중</text></g>
 
           <g class="edge">
             <path d="M142 84 H168" marker-end="url(#ah3)"/>
             <path d="M290 84 H316" marker-end="url(#ah3)"/>
+            <path d="M230 112 V126" marker-end="url(#ah3)"/>
             <path d="M422 84 H494" marker-end="url(#ah3)" class="sync"/>
             <path d="M616 84 H638" marker-end="url(#ah3)"/>
             <path d="M772 84 H794" marker-end="url(#ah3)"/>
-            <path d="M422 262 H460 V280 H478" marker-end="url(#ah3)" class="dash"/>
-            <path d="M460 262 V150 H478" marker-end="url(#ah3)" class="dash"/>
+            <path d="M862 112 V134" marker-end="url(#ah3)"/>
+            <path d="M820 112 V124 H706 V134" marker-end="url(#ah3)"/>
+            <path d="M616 270 H638" marker-end="url(#ah3)"/>
+            <path d="M772 270 H794" marker-end="url(#ah3)"/>
+            <path d="M616 342 H638" marker-end="url(#ah3)"/>
+            <path d="M772 342 H794" marker-end="url(#ah3)"/>
+            <path d="M590 316 V306 H820 V298" marker-end="url(#ah3)"/>
+            <path d="M422 280 H460 V200 H478" marker-end="url(#ah3)" class="dash"/>
+            <path d="M460 280 V444 H478" marker-end="url(#ah3)" class="dash"/>
+            <path d="M440 84 V404 H560 V412" marker-end="url(#ah3)" class="sync dash"/>
           </g>
           <text x="458" y="76" class="edge-label acc mid">sync</text>
-          <text x="940" y="236" class="legend lg-r"><tspan class="lg-mine">■</tspan> 직접 담당</text>
+          <text x="16" y="474" class="legend"><tspan class="lg-mine">■</tspan> 직접 담당 · 전체 구조 설계는 본인</text>
         </svg>
       </div>
-      <figcaption>앱 저장소에 push하면 Actions가 OIDC로 AWS에 접속해 이미지를 스캔·푸시하고 배포 저장소의 태그만 올립니다. 클러스터 반영은 ArgoCD가 맡고, 인프라 변경도 Terraform 파이프라인으로만 들어갑니다.</figcaption>
+      <figcaption>앱 저장소 main에 머지하면 Actions가 테스트·Trivy 검사 후 이미지를 GHCR에 올리고 OIDC로 ECR · ACR에 복사한 뒤, 배포 저장소의 image.tag만 커밋합니다. 클러스터 반영은 ArgoCD만 맡고 Actions는 클러스터에 접근하지 않습니다. 로그는 Fluent Bit → Loki(S3), 메트릭은 Prometheus, 알림은 Alertmanager → Slack으로 모아 Grafana 하나로 봅니다.</figcaption>
     </figure>
 
-    <h3 class="sub">트러블슈팅 <span class="sub-note">개인 단계 · 23건 중</span></h3>
+    <h3 class="sub">트러블슈팅 <span class="sub-note">중간 · 부하·장애 시험 3차 → 4차 · 직접 수행</span></h3>
     <article class="incident">
       <header class="inc-head">
-        <p class="inc-tag">TS-K8S-08 · 해결</p>
-        <h4>replica 2 롤링 업데이트인데도 Pod 교체 순간 요청 실패</h4>
-        <p class="inc-meta">0.2초 간격 probe 기준 · 롤링 업데이트 2건 (000) · worker drain 6건 (000 ×5 · 502 ×1)</p>
+        <p class="inc-tag">LOAD-TEST · 해결</p>
+        <h4>DB 장애 조치 뒤 WAS가 30분 넘게 복구되지 않아 실패율 54.2%</h4>
+        <p class="inc-meta">k6 급증 + WAS·WEB·DB·AZ 장애 순차 주입 · 3차 실패율 54.2%, WAS 수동 재시작 → 4차 541.7 RPS 피크에서 1.23%, 수동 개입 0</p>
       </header>
       <div class="inc-body">
         <div class="inc-col">
           <p class="inc-label">원인 추적</p>
           <ol class="trace">
-            <li>실패는 새 Pod 기동 중이 아니라 이전 Pod가 Terminating일 때만 발생</li>
-            <li>readiness probe는 준비 전 Pod를 막아 주지만, 종료되는 Pod는 막지 않음</li>
-            <li>SIGTERM과 Endpoint 제거가 동시에 시작돼, iptables 반영 전에 컨테이너가 먼저 내려감</li>
-            <li>000은 연결 자체가 끊긴 경우, 502는 nginx가 이미 내려간 was로 프록시한 경우</li>
+            <li>DB 장애 조치 후 Hikari 풀이 이전 primary 연결에 묶여 고갈 (active 10 · idle 0)</li>
+            <li>대상 그룹에서는 unhealthy였지만, ASG는 EC2 상태(running)만 봐서 30분 넘게 교체하지 않음</li>
+            <li>WEB · WAS가 1대뿐이라 인스턴스 하나나 AZ 하나만 잃어도 전면 장애 (AZ 장애 중 성공 응답 0건)</li>
+            <li>4차의 1% 목표 미달은 처리 용량이 아니라 대상 그룹 장애 감지 시간 때문 (장애 구간 밖 실패 43건)</li>
           </ol>
         </div>
         <div class="inc-col">
           <p class="inc-label">해결 · 재발 방지</p>
           <ul class="fix">
-            <li><code>preStop sleep 10s</code> + <code>terminationGracePeriodSeconds 40</code>으로 Endpoint 반영 지연을 덮음 <span class="adr">ADR-016</span></li>
-            <li>rollout restart · helm upgrade · drain · 잘못된 이미지 롤백 네 경우 모두 실패 0건</li>
-            <li>PDB는 was · web만 minAvailable 1, 분산은 topologySpread <span class="adr">ADR-017 · 018</span></li>
+            <li><code>max-lifetime 5m</code> · <code>keepalive 1m</code> · <code>socketTimeout 10s</code>로 끊긴 DB 연결을 풀이 스스로 교체</li>
+            <li>헬스 체크를 DB와 분리한 <code>/actuator/health/liveness</code>로 바꿔 DB 장애 중 WAS 불필요 교체 방지</li>
+            <li>ASG 헬스 체크 ELB 방식 · AZ당 1대 이상 · 요청 수 기준 확장, 변경마다 근거 문서화</li>
+            <li>4차: 장애별 영향 31–48초 · RPO 0 · 감지 주기 단축 권고 (시험 사이 CPU 크레딧이 Unlimited로 바뀐 조건 차이도 보고서에 명시)</li>
           </ul>
-          <p class="lesson">배포 성공 여부는 롤아웃 상태가 아니라 요청 실패 건수로 판단한다.</p>
+          <p class="lesson">인스턴스가 살아 있는지가 아니라 요청을 받을 수 있는지로 교체를 판단한다.</p>
         </div>
       </div>
     </article>
 
-    <h3 class="sub">대표 의사결정 <span class="sub-note">개인 단계 ADR 24건 중</span></h3>
+    <h3 class="sub">브랜치 · 배포 전략 <span class="sub-note">최종 · GitFlow 직접 수립 · CODEOWNERS 관리자</span></h3>
     <ul class="adr-list">
-      <li><span class="adr-no">008</span><p><b>단계 공통 검증 시나리오 (scenario.sh)</b>로컬 · Docker · kubeadm · EKS를 같은 S1–S9 기준으로 판정</p></li>
-      <li><span class="adr-no">009</span><p><b>EKS WAS → RDS Proxy IAM 인증</b>IRSA 토큰으로 접속, DB 비밀번호는 Secrets Manager에 두고 Proxy만 읽음</p></li>
-      <li><span class="adr-no">015</span><p><b>Gateway API (Envoy Gateway) 단일 진입점</b>NodePort + externalTrafficPolicy Local</p></li>
-      <li><span class="adr-no">020</span><p><b>앱별 전용 ServiceAccount, API 토큰 마운트 끄기</b>PSA restricted · 숫자 UID non-root 실행과 함께 적용</p></li>
-      <li><span class="adr-no">022</span><p><b>EKS Auto Mode</b>관리형 노드 그룹 대신 선택</p></li>
-      <li><span class="adr-no">023</span><p><b>로그는 EFS RWX PVC + subPathExpr</b>Pod별 디렉터리로 분리 저장</p></li>
+      <li><span class="adr-no">APP</span><p><b>앱 저장소는 main 하나만 운영</b>feature/&lt;이니셜&gt; · ci/&lt;주제&gt; → PR 검사(테스트 · Trivy, push 없음) → main 머지 때만 이미지 배포</p></li>
+      <li><span class="adr-no">TAG</span><p><b>불변 이미지 태그</b>태그 = 커밋 short SHA, 이미 있으면 digest 비교로 같으면 건너뛰고 다르면 실패 · ECR · ACR 복사는 서로 기다리지 않음</p></li>
+      <li><span class="adr-no">CD</span><p><b>배포 저장소 분리 · 클러스터는 Argo CD만 변경</b>CI는 aws-3-deploy의 image.tag만 커밋, EKS · AKS Argo CD가 같은 저장소를 각각 sync</p></li>
+      <li><span class="adr-no">IaC</span><p><b>Terraform은 dev → main 2단계</b>feature/* → dev PR (팀원 1명 승인 · plan만) → main PR (CODEOWNERS 관리자 승인) · hotfix 후 main → dev 역머지</p></li>
+      <li><span class="adr-no">APPLY</span><p><b>스택별 plan → 승인 → apply</b>AWS · Azure 각 6개 스택, 변경 있는 스택만 plan 후 production environment 승인을 거쳐 apply</p></li>
+      <li><span class="adr-no">RULE</span><p><b>보호 규칙</b>dev · main 직접 push · force push 금지, aws-ci · azure-ci 필수 검사, 로컬 apply · 콘솔 직접 수정 금지</p></li>
     </ul>
 
     <h3 class="sub">저장소</h3>
     <ul class="repos">
       <li><a href="https://github.com/kdt-6-aws-3"><b>kdt-6-aws-3</b><span>중간 프로젝트 · 개인 단계 (container · k8s-deploy · k8s-terraform)</span><i>EC2 · Docker · K8s</i></a></li>
       <li><a href="https://github.com/aws-3-final-project/aws-3-terraform"><b>aws-3-terraform</b><span>AWS · Azure 인프라 IaC · Actions 워크플로 · 본인 커밋 약 80%</span><i>Terraform</i></a></li>
-      <li><a href="https://github.com/aws-3-final-project/aws-3-deploy"><b>aws-3-deploy</b><span>ArgoCD 배포 저장소 · sync-wave</span><i>Helm · ArgoCD</i></a></li>
+      <li><a href="https://github.com/aws-3-final-project/aws-3-deploy"><b>aws-3-deploy</b><span>ArgoCD 배포 저장소 · web · was · Redis · Gateway · 모니터링 스택</span><i>Helm · ArgoCD</i></a></li>
+      <li><a href="https://github.com/aws-3-final-project/aws-3-was"><b>aws-3-was</b><span>Spring Boot API · Redis 세션 · CI (Gradle 테스트 · Trivy · ECR · ACR)</span><i>Java · Actions</i></a></li>
+      <li><a href="https://github.com/aws-3-final-project/aws-3-web"><b>aws-3-web</b><span>React SPA + Nginx · CI (빌드 · Trivy · ECR · ACR)</span><i>React · Actions</i></a></li>
       <li><a href="https://github.com/aws-3-final-project"><b>aws-3-final-project</b><span>최종 프로젝트 · web · was · deploy · terraform</span><i>EKS · Azure</i></a></li>
     </ul>
   </div>
