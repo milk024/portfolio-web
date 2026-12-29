@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>양진형 포트폴리오</title>
-<meta name="description" content="클라우드 SA · SI · DevOps 엔지니어 양진형. AWS EC2 3-Tier부터 EKS GitOps · 멀티클라우드 DR 설계, GPU Kubernetes 플랫폼 구축·운영.">
+<meta name="description" content="AWS 클라우드 SA · Cloud Engineer 양진형. EC2 3-Tier → 컨테이너 · EKS → GitOps · 멀티클라우드 DR 전환 설계, Terraform IaC, Kubernetes 플랫폼 구축·운영.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -32,12 +32,12 @@
 <!-- ============ COVER ============ -->
 <section class="cover">
   <div class="wrap cover-head">
-    <p class="eyebrow">Cloud SA · SI · DevOps Engineer</p>
+    <p class="eyebrow">AWS Cloud Solution Architect · Cloud Engineer</p>
     <h1><span class="ln">아키텍처를 설계하고,</span> <span class="ln"><em>팀과 함께</em> 결과를 만들어가는 사람</span></h1>
   </div>
   <div class="wrap cover-grid">
     <div class="cover-main">
-      <p class="lede">AWS 위에서 같은 서비스를 EC2 3-Tier → EKS → GitOps · 멀티클라우드 DR로 고도화하며, 장애를 직접 주입해 복구 구조를 검증했습니다. 온프레미스 GPU 서버에서는 Kubernetes 플랫폼을 직접 구축해 2개 개발팀 8명이 스스로 배포하는 환경으로 운영하고 있습니다.</p>
+      <p class="lede">AWS 위에서 같은 서비스를 EC2 3-Tier → 컨테이너 · EKS → GitOps · 멀티클라우드 DR 3단계로 전환 · 현대화하며, 인프라는 Terraform 12개 스택으로 코드화하고 장애를 직접 주입해 복구 구조를 검증했습니다. 온프레미스 GPU 서버에서는 Kubernetes 플랫폼을 직접 구축해 2개 개발팀 8명이 스스로 배포하는 환경으로 운영하고 있습니다.</p>
       <div class="cta">
         <a class="btn primary" href="#kdt">AWS 프로젝트 보기</a>
         <a class="btn" href="#infra">운영 중인 클러스터</a>
@@ -47,7 +47,7 @@
 
     <aside class="titleblock" aria-label="도면 표제란">
       <div class="tb-row"><span>작성자</span><strong>양진형 <small>Jin-Hyeong Yang</small></strong></div>
-      <div class="tb-row"><span>직무</span><strong>클라우드 아키텍트 (AWS) · 시스템 통합 · DevOps</strong></div>
+      <div class="tb-row"><span>직무</span><strong>클라우드 SA (AWS) · Cloud Engineer · DevOps</strong></div>
       <div class="tb-row"><span>소속</span><strong>우송대학교 AI·빅데이터학과 <small>졸업 예정</small></strong></div>
       <div class="tb-row"><span>일자</span><strong class="mono">2026-11</strong></div>
       <div class="tb-row"><span>GitHub</span><strong class="mono"><a href="https://github.com/milk024">milk024</a> · <a href="https://github.com/TIMOA-MAIN">TIMOA-MAIN</a></strong></div>
@@ -63,13 +63,25 @@
       <p class="sheet-no">S-01</p>
       <h2>기술</h2>
     </header>
+    <h3 class="rec-h">핵심 역량</h3>
+    <div class="stack core">
+      <div class="layer"><p class="layer-name">전환 · 현대화</p><p class="layer-items"><b>EC2 3-Tier → EKS → GitOps · 멀티클라우드 DR</b> <span class="core-sub">· 3단계 설계 · 전환</span></p></div>
+      <div class="layer"><p class="layer-name">IaC</p><p class="layer-items"><b>Terraform 12개 스택</b> <span class="core-sub">· PR 승인 후에만 apply</span></p></div>
+      <div class="layer"><p class="layer-name">Container</p><p class="layer-items"><b>EKS Auto Mode 설계</b> <span class="core-sub">· 온프레미스 K8s 구축 · 운영 중 (2026.06~)</span></p></div>
+      <div class="layer"><p class="layer-name">Observability</p><p class="layer-items"><b>Prometheus · Alertmanager 운영</b> <span class="core-sub">· Grafana · CloudWatch 구성</span></p></div>
+      <div class="layer"><p class="layer-name">CI/CD</p><p class="layer-items"><b>GitHub Actions · Argo CD GitOps</b> <span class="core-sub">· 자동 배포 269회</span></p></div>
+      <div class="layer"><p class="layer-name">트러블슈팅</p><p class="layer-items"><b>장애 주입 시 1분 내 복구 검증</b> <span class="core-sub">· 26시간 중단 원인 규명 (NFS · 커널)</span></p></div>
+      <div class="layer"><p class="layer-name">보안</p><p class="layer-items"><b>정적 자격 증명 0</b> <span class="core-sub">· OIDC · IRSA · Secrets Manager</span></p></div>
+    </div>
+    <h3 class="rec-h stack-h">기술 스택</h3>
     <div class="stack">
       <div class="layer"><p class="layer-name">AWS Compute · Network</p><p class="layer-items">EC2 · ASG · ALB · NLB · EKS Auto Mode · VPC (NAT · VPC Endpoint) · Route 53</p><p class="layer-where">프로젝트 적용</p></div>
       <div class="layer"><p class="layer-name">AWS Data · Security</p><p class="layer-items">RDS Multi-AZ · RDS Proxy (IAM 인증) · S3 · ECR · IAM · IRSA · Secrets Manager · GitHub OIDC</p><p class="layer-where">프로젝트 적용</p></div>
       <div class="layer"><p class="layer-name">AWS Ops · IaC</p><p class="layer-items">Terraform (스택별 state) · GitHub Actions · CloudWatch · SSM · AWS Backup</p><p class="layer-where">프로젝트 적용</p></div>
-      <div class="layer"><p class="layer-name">Platform</p><p class="layer-items">Kubernetes (EKS · kubeadm) · Helm · Gateway API (Envoy) · Calico · MetalLB · KServe · vLLM · <span style="white-space:nowrap">llm-d</span></p><p class="layer-where">운영 중</p></div>
+      <div class="layer"><p class="layer-name">Platform</p><p class="layer-items">Docker · Kubernetes (EKS · kubeadm) · Helm · Gateway API (Envoy) · Calico · MetalLB</p><p class="layer-where">운영 중</p></div>
+      <div class="layer"><p class="layer-name">AI</p><p class="layer-items">KServe · vLLM · llm-d</p><p class="layer-where">운영 중</p></div>
       <div class="layer"><p class="layer-name">Delivery</p><p class="layer-items">ArgoCD (GitOps) · Jenkins (Kaniko) · Gitea Registry · Terraform</p><p class="layer-where">운영 중</p></div>
-      <div class="layer"><p class="layer-name">Observability</p><p class="layer-items">Prometheus · Alertmanager · NVIDIA GPU Operator (DCGM Exporter) · 자체 대시보드 (socket.io)</p><p class="layer-where">운영 중</p></div>
+      <div class="layer"><p class="layer-name">Observability</p><p class="layer-items">Prometheus · Alertmanager · Grafana · CloudWatch · NVIDIA GPU Operator (DCGM Exporter) · 자체 대시보드 (socket.io)</p><p class="layer-where">운영 · 프로젝트</p></div>
       <div class="layer"><p class="layer-name">Application</p><p class="layer-items">Node.js · Express · React · Java (Spring Boot) · Python · PyTorch · Y.js · MediaSoup</p><p class="layer-where">프로젝트</p></div>
       <div class="layer"><p class="layer-name">Data</p><p class="layer-items">PostgreSQL · pgvector · MySQL · MS SQL</p><p class="layer-where">프로젝트</p></div>
       <div class="layer"><p class="layer-name">Cert · Azure</p><p class="layer-items">AWS Solutions Architect – Associate · Azure AZ-900 · AKS · ACR · Key Vault (DR 구축 중)</p><p class="layer-where">자격 · 프로젝트</p></div>
