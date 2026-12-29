@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>양진형 포트폴리오</title>
-<meta name="description" content="SA · SI · DevOps 엔지니어 양진형. GPU Kubernetes 인프라 구축·운영, 실시간 협업 플랫폼 아키텍처, AI 학습 파이프라인 설계.">
+<meta name="description" content="클라우드 SA · SI · DevOps 엔지니어 양진형. AWS EC2 3-Tier부터 EKS GitOps · 멀티클라우드 DR 설계, GPU Kubernetes 플랫폼 구축·운영.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -18,8 +18,8 @@
     <nav class="sheets" aria-label="섹션">
       <a href="#stack"><b>S-01</b> 기술</a>
       <a href="#record"><b>S-02</b> 이력</a>
-      <a href="#infra"><b>S-03</b> 인프라</a>
-      <a href="#kdt"><b>S-04</b> AWS·EKS</a>
+      <a href="#kdt"><b>S-03</b> AWS·EKS</a>
+      <a href="#infra"><b>S-04</b> K8s 플랫폼</a>
       <a href="#cmyk"><b>S-05</b> CMYK</a>
       <a href="#timoa"><b>S-06</b> TIMOA</a>
       <a href="#principles"><b>S-07</b> 원칙</a>
@@ -32,21 +32,22 @@
 <!-- ============ COVER ============ -->
 <section class="cover">
   <div class="wrap cover-head">
-    <p class="eyebrow">SA · SI · DevOps Engineer</p>
+    <p class="eyebrow">Cloud SA · SI · DevOps Engineer</p>
     <h1><span class="ln">아키텍처를 설계하고,</span> <span class="ln"><em>팀과 함께</em> 결과를 만들어가는 사람</span></h1>
   </div>
   <div class="wrap cover-grid">
     <div class="cover-main">
-      <p class="lede">GPU 서버 한 대 위의 Kubernetes를 직접 구축해, 2개 개발팀 8명이 인프라 담당자를 거치지 않고 스스로 배포하는 플랫폼으로 운영하고 있습니다. 설계 원칙은 문서로 먼저 세우고, 내린 결정은 모두 ADR로 남깁니다.</p>
+      <p class="lede">AWS 위에서 같은 서비스를 EC2 3-Tier → EKS → GitOps · 멀티클라우드 DR로 고도화하며, 장애를 직접 주입해 복구 구조를 검증했습니다. 온프레미스 GPU 서버에서는 Kubernetes 플랫폼을 직접 구축해 2개 개발팀 8명이 스스로 배포하는 환경으로 운영하고 있습니다.</p>
       <div class="cta">
-        <a class="btn primary" href="#infra">운영 중인 시스템 보기</a>
+        <a class="btn primary" href="#kdt">AWS 프로젝트 보기</a>
+        <a class="btn" href="#infra">운영 중인 클러스터</a>
         <a class="btn" href="mailto:ybc1642@gmail.com">ybc1642@gmail.com</a>
       </div>
     </div>
 
     <aside class="titleblock" aria-label="도면 표제란">
       <div class="tb-row"><span>작성자</span><strong>양진형 <small>Jin-Hyeong Yang</small></strong></div>
-      <div class="tb-row"><span>직무</span><strong>시스템 아키텍트 · 시스템 통합 · DevOps</strong></div>
+      <div class="tb-row"><span>직무</span><strong>클라우드 아키텍트 (AWS) · 시스템 통합 · DevOps</strong></div>
       <div class="tb-row"><span>소속</span><strong>우송대학교 AI·빅데이터학과 <small>졸업 예정</small></strong></div>
       <div class="tb-row"><span>일자</span><strong class="mono">2026-11</strong></div>
       <div class="tb-row"><span>GitHub</span><strong class="mono"><a href="https://github.com/milk024">milk024</a> · <a href="https://github.com/TIMOA-MAIN">TIMOA-MAIN</a></strong></div>
@@ -54,14 +55,14 @@
   </div>
 
   <div class="wrap">
-    <dl class="readout" aria-label="운영 클러스터 현황 (2026-11-17 기준)">
-      <div><dt>Pod</dt><dd>73</dd></div>
-      <div><dt>namespace</dt><dd>16</dd></div>
-      <div><dt>GPU</dt><dd>L40S×4</dd></div>
+    <dl class="readout" aria-label="AWS 장애 시험 결과와 운영 클러스터 현황">
+      <div><dt>AWS 부하</dt><dd>541.7<small>RPS</small></dd></div>
+      <div><dt>장애 영향</dt><dd>≤48<small>s</small></dd></div>
+      <div><dt>데이터 손실</dt><dd>RPO 0</dd></div>
       <div><dt>자동 배포</dt><dd>269<small>회</small></dd></div>
       <div><dt>배포 중앙값</dt><dd>38<small>s</small></dd></div>
-      <div><dt>ADR</dt><dd>53<small>건</small></dd></div>
-      <p class="readout-note"><span class="dot"></span>운영 클러스터 실측 · 2026-11-17 기준 · namespace는 파드 실행 중 기준 16 (사업용 6 · 빈 것 포함 전체 22)</p>
+      <div><dt>GPU</dt><dd>L40S×4</dd></div>
+      <p class="readout-note"><span class="dot"></span>앞 3개: AWS 중간 프로젝트 부하·장애 시험 (WAS · WEB · DB · AZ 장애 주입, 직접 수행) · 뒤 3개: 운영 중인 GPU Kubernetes 클러스터 실측 (10주간)</p>
     </dl>
   </div>
 </section>
@@ -74,12 +75,15 @@
       <h2>기술</h2>
     </header>
     <div class="stack">
-      <div class="layer"><p class="layer-name">Platform</p><p class="layer-items">Kubernetes · Helm · Calico · MetalLB · Envoy Gateway (Gateway API) · KServe · vLLM · llm-d</p><p class="layer-where">운영 중</p></div>
-      <div class="layer"><p class="layer-name">Delivery</p><p class="layer-items">Jenkins (Kaniko) · ArgoCD · Gitea Registry · Terraform</p><p class="layer-where">운영 중</p></div>
+      <div class="layer"><p class="layer-name">AWS Compute · Network</p><p class="layer-items">EC2 · ASG · ALB · NLB · EKS Auto Mode · VPC (NAT · VPC Endpoint) · Route 53</p><p class="layer-where">프로젝트 적용</p></div>
+      <div class="layer"><p class="layer-name">AWS Data · Security</p><p class="layer-items">RDS Multi-AZ · RDS Proxy (IAM 인증) · S3 · ECR · IAM · IRSA · Secrets Manager · GitHub OIDC</p><p class="layer-where">프로젝트 적용</p></div>
+      <div class="layer"><p class="layer-name">AWS Ops · IaC</p><p class="layer-items">Terraform (스택별 state) · GitHub Actions · CloudWatch · SSM · AWS Backup</p><p class="layer-where">프로젝트 적용</p></div>
+      <div class="layer"><p class="layer-name">Platform</p><p class="layer-items">Kubernetes (EKS · kubeadm) · Helm · Envoy Gateway (Gateway API) · Calico · MetalLB · KServe · vLLM · llm-d</p><p class="layer-where">운영 중</p></div>
+      <div class="layer"><p class="layer-name">Delivery</p><p class="layer-items">ArgoCD (GitOps) · Jenkins (Kaniko) · Gitea Registry · Terraform</p><p class="layer-where">운영 중</p></div>
       <div class="layer"><p class="layer-name">Observability</p><p class="layer-items">Prometheus · Alertmanager · NVIDIA GPU Operator (DCGM Exporter) · 자체 대시보드 (socket.io)</p><p class="layer-where">운영 중</p></div>
       <div class="layer"><p class="layer-name">Application</p><p class="layer-items">Node.js · Express · React · Java (Spring Boot) · Python · PyTorch · Y.js · MediaSoup</p><p class="layer-where">프로젝트</p></div>
-      <div class="layer"><p class="layer-name">Data</p><p class="layer-items">PostgreSQL · pgvector · MS SQL · AWS S3</p><p class="layer-where">프로젝트</p></div>
-      <div class="layer"><p class="layer-name">Cloud</p><p class="layer-items">AWS (Solutions Architect – Associate) · Azure</p><p class="layer-where">자격·학습</p></div>
+      <div class="layer"><p class="layer-name">Data</p><p class="layer-items">PostgreSQL · pgvector · MySQL · MS SQL</p><p class="layer-where">프로젝트</p></div>
+      <div class="layer"><p class="layer-name">Cert · Azure</p><p class="layer-items">AWS Solutions Architect – Associate · Azure AZ-900 · AKS · ACR · Key Vault (DR 구축 중)</p><p class="layer-where">자격 · 프로젝트</p></div>
       <div class="layer"><p class="layer-name">Method</p><p class="layer-items">SSOT · Contract · HLD/LLD · TDD/BDD · ADR · SLA · RTO/RPO</p><p class="layer-where">전 프로젝트</p></div>
     </div>
   </div>
@@ -112,233 +116,18 @@
   </div>
 </section>
 
-<!-- ============ S-03 INFRA ============ -->
-<section class="sheet" id="infra">
+<!-- ============ S-03 KDT ============ -->
+<section class="sheet" id="kdt">
   <div class="wrap">
     <header class="sheet-head">
       <p class="sheet-no">S-03</p>
       <div>
-        <h2>GPU 기반 Kubernetes 인프라 구축·운영</h2>
-        <p class="sheet-sub">대학혁신지원사업 · AI 문서작성 RAG 시스템과 API 가상 키 발급·관리 시스템이 올라가는 클러스터</p>
-      </div>
-      <dl class="meta">
-        <div><dt>기간</dt><dd>2026.06 – 운영 중</dd></div>
-        <div><dt>역할</dt><dd>인프라 총괄 (Admin)</dd></div>
-        <div><dt>환경</dt><dd>128 thread · 512 GB · L40S ×4</dd></div>
-      </dl>
-    </header>
-
-    <div class="intro-cols">
-      <p>kubeadm 설치 이후의 네트워크, 배포, 관측성, 권한 체계, 개발자 환경을 직접 구축했습니다. 목표는 하나였습니다. 두 개발팀이 서로 간섭하지 않고, 인프라 담당자를 기다리지 않고 스스로 개발하고 배포할 수 있는 환경입니다.</p>
-      <p>랙이 하나뿐이라 노드를 늘려도 랙 자체가 단일 장애점(SPOF)으로 남아, HA 조건을 충족할 수 없었습니다. 그래서 1단계는 단일 노드 PoC로 범위를 좁혀 1주일 안에 두 서비스를 먼저 올리고, 장애 시 전체 중단 리스크는 문서에 명시했습니다. 멀티 노드 HA와 사업별 랙 분리는 2단계 설계로 미리 준비해 두었습니다.</p>
-    </div>
-
-    <h3 class="sub">아키텍처</h3>
-    <figure class="diagram">
-      <div class="scroll-x">
-        <svg viewBox="0 0 960 520" role="img" aria-label="단일 GPU 노드 위의 Kubernetes 클러스터 구성도">
-          <defs>
-            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
-          </defs>
-          <!-- actors -->
-          <g class="actor">
-            <rect x="16" y="100" width="128" height="56" rx="2"/>
-            <text x="80" y="124">학생 · 사용자</text>
-            <text x="80" y="142" class="t-s">vkey 100명</text>
-            <rect x="16" y="290" width="128" height="56" rx="2"/>
-            <text x="80" y="314">개발자</text>
-            <text x="80" y="332" class="t-s">2개 팀 · 8명</text>
-          </g>
-          <!-- node frame -->
-          <rect x="180" y="16" width="764" height="488" class="frame"/>
-          <text x="196" y="38" class="frame-label">GPU 단일 노드 · kubeadm · Calico · MetalLB L2</text>
-
-          <!-- gateway -->
-          <g class="box accent">
-            <rect x="200" y="98" width="150" height="62"/>
-            <text x="275" y="124">Envoy Gateway</text>
-            <text x="275" y="142" class="t-s">Gateway API · TLS</text>
-          </g>
-
-          <!-- services -->
-          <g class="grp"><rect x="390" y="56" width="250" height="152"/><text x="402" y="74" class="grp-label">사업 서비스</text></g>
-          <g class="box"><rect x="404" y="86" width="222" height="50"/><text x="515" y="108">vkey-system</text><text x="515" y="125" class="t-s">web · server · Postgres</text></g>
-          <g class="box"><rect x="404" y="146" width="222" height="50"/><text x="515" y="168">rag-system</text><text x="515" y="185" class="t-s">web · server(GPU) · pgvector</text></g>
-
-          <!-- llm -->
-          <g class="grp"><rect x="676" y="56" width="252" height="152"/><text x="688" y="74" class="grp-label">llm-serving · KServe + llm-d</text></g>
-          <g class="box"><rect x="690" y="86" width="224" height="34"/><text x="802" y="108">Envoy AI Gateway → scheduler</text></g>
-          <g class="box gpu"><rect x="690" y="134" width="106" height="60"/><text x="743" y="158">vLLM #1</text><text x="743" y="176" class="t-s">GPU</text></g>
-          <g class="box gpu"><rect x="808" y="134" width="106" height="60"/><text x="861" y="158">vLLM #2</text><text x="861" y="176" class="t-s">GPU</text></g>
-
-          <!-- cicd -->
-          <g class="grp"><rect x="200" y="256" width="440" height="108"/><text x="212" y="274" class="grp-label">CI/CD · GitOps</text></g>
-          <g class="box"><rect x="214" y="290" width="120" height="58"/><text x="274" y="314">Gitea</text><text x="274" y="331" class="t-s">Repo · Registry</text></g>
-          <g class="box"><rect x="378" y="290" width="112" height="58"/><text x="434" y="314">Jenkins</text><text x="434" y="331" class="t-s">팀별 Kaniko</text></g>
-          <g class="box accent"><rect x="514" y="290" width="112" height="58"/><text x="570" y="314">ArgoCD</text><text x="570" y="331" class="t-s">prune · selfHeal</text></g>
-
-          <!-- infra -->
-          <g class="grp"><rect x="676" y="256" width="252" height="108"/><text x="688" y="274" class="grp-label">infra · 자체 개발</text></g>
-          <g class="box mine"><rect x="690" y="286" width="106" height="30"/><text x="743" y="306">k8s-manager</text></g>
-          <g class="box mine"><rect x="808" y="286" width="106" height="30"/><text x="861" y="306">admin-manager</text></g>
-          <g class="box mine"><rect x="690" y="324" width="224" height="30"/><text x="802" y="344">monitoring-web</text></g>
-
-          <!-- monitoring + storage -->
-          <g class="grp"><rect x="200" y="400" width="260" height="88"/><text x="212" y="418" class="grp-label">monitoring</text></g>
-          <g class="box"><rect x="214" y="428" width="128" height="46"/><text x="278" y="450">Prometheus</text><text x="278" y="466" class="t-s">Alertmanager</text></g>
-          <g class="box"><rect x="352" y="428" width="94" height="46"/><text x="399" y="450">GPU Operator</text><text x="399" y="466" class="t-s">DCGM</text></g>
-          <g class="box store"><rect x="490" y="420" width="150" height="62"/><text x="565" y="444">nfs-csi</text><text x="565" y="462" class="t-s">loopback NFS 7.6 TB</text></g>
-          <g class="box warn"><rect x="676" y="400" width="252" height="88"/><text x="802" y="428" class="warn-t">단일 장애점</text><text x="802" y="448" class="t-s">노드·NFS 장애 = 전체 중단</text><text x="802" y="466" class="t-s">→ ADR-045 멀티노드 전환 계획</text></g>
-
-          <!-- edges -->
-          <g class="edge">
-            <path d="M144 128 H198" marker-end="url(#ah)"/>
-            <path d="M350 118 H380 V111 H402" marker-end="url(#ah)"/>
-            <path d="M350 140 H380 V171 H402" marker-end="url(#ah)"/>
-            <path d="M626 171 H658 V103 H688" marker-end="url(#ah)"/>
-            <path d="M144 318 H212" marker-end="url(#ah)"/>
-            <path d="M334 310 H376" marker-end="url(#ah)"/>
-            <path d="M378 334 H336" marker-end="url(#ah)" class="dash"/>
-            <path d="M274 348 V382 H570 V350" marker-end="url(#ah)"/>
-            <path d="M570 290 V210" marker-end="url(#ah)" class="sync"/>
-            <path d="M626 319 H674" marker-end="url(#ah)" class="sync"/>
-          </g>
-          <text x="422" y="376" class="edge-label mid">push webhook</text>
-          <text x="578" y="244" class="edge-label acc">sync</text>
-          <text x="650" y="312" class="edge-label acc mid">sync</text>
-          <text x="355" y="303" class="edge-label mid">build</text>
-          <text x="357" y="347" class="edge-label mid">tag</text>
-        </svg>
-      </div>
-      <figcaption>개발자는 push만 합니다. Jenkins가 팀별 네임스페이스에서 이미지를 빌드하고 배포 저장소의 태그를 올리면, ArgoCD가 사업 서비스(vkey · rag)와 infra를 수 초 안에 맞춥니다.</figcaption>
-    </figure>
-
-    <h3 class="sub">CI/CD를 GitOps로 재구성</h3>
-    <div class="scroll-x">
-      <table class="compare">
-        <thead><tr><th scope="col">항목</th><th scope="col" class="before">이전</th><th scope="col">이후</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">빌드</th><td class="before">Gitea Actions + DinD Runner 1개 (privileged)</td><td>Jenkins + Kaniko, 팀별 빌드 네임스페이스 (privileged 없음)</td></tr>
-          <tr><th scope="row">배포</th><td class="before">CI가 kubeconfig로 <code>helm upgrade</code></td><td>CI는 이미지 태그만 커밋, ArgoCD가 동기화</td></tr>
-          <tr><th scope="row">개발자 권한</th><td class="before">클러스터에 배포 가능</td><td>조회·디버깅만. 배포는 PR → 승인 → ArgoCD</td></tr>
-          <tr><th scope="row">반영 대기</th><td class="before">ArgoCD 폴링 최대 약 4분</td><td>Gitea push 웹훅으로 수 초</td></tr>
-          <tr><th scope="row">권한 원본</th><td class="before">엑셀 대장 + 수작업 <code>kubectl apply</code></td><td>Terraform 코드. import 후 <code>plan</code> 차이 0건</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 class="sub">고친 것들, 숫자로</h3>
-    <div class="ledger" role="list">
-      <div class="lg" role="listitem">
-        <p class="lg-name">CI 실패율</p>
-        <div class="lg-bars"><span class="b before" style="--w:100%"></span><span class="b after" style="--w:16.9%"></span></div>
-        <p class="lg-val"><s>13.0%</s> → <b>2.2%</b> <small>8월 → 10월</small></p>
-      </div>
-      <div class="lg" role="listitem">
-        <p class="lg-name">GPU 드라이버 재시작</p>
-        <div class="lg-bars"><span class="b before" style="--w:100%"></span><span class="b after" style="--w:0%"></span></div>
-        <p class="lg-val"><s>219회</s> → <b>0회</b> <small>DNS 장애로 커널 헤더 미수신</small></p>
-      </div>
-      <div class="lg" role="listitem">
-        <p class="lg-name">빌드 요약 API 응답</p>
-        <div class="lg-bars"><span class="b before" style="--w:100%"></span><span class="b after" style="--w:9.1%"></span></div>
-        <p class="lg-val"><s>약 55초</s> → <b>약 5초</b> <small>순차 탐색 + 캐시</small></p>
-      </div>
-      <div class="lg" role="listitem">
-        <p class="lg-name">빌드 캐시 디스크 점유</p>
-        <div class="lg-bars"><span class="b before" style="--w:100%"></span><span class="b after" style="--w:0%"></span></div>
-        <p class="lg-val"><s>248 GB</s> → <b>0</b> <small>DinD → Kaniko</small></p>
-      </div>
-      <div class="lg up" role="listitem">
-        <p class="lg-name">GPU 지표 수집</p>
-        <div class="lg-bars"><span class="b before" style="--w:0%"></span><span class="b after" style="--w:100%"></span></div>
-        <p class="lg-val"><s>0장</s> → <b>4장 전체</b> <small>ServiceMonitor 라벨 오류</small></p>
-      </div>
-      <p class="ledger-note">막대는 행마다 큰 값을 100%로 둔 비율입니다. 자동 배포 269회 중 성공률 93%, push부터 배포 완료까지 중앙값 38초 (10주간).</p>
-    </div>
-
-    <h3 class="sub">장애 보고서</h3>
-    <article class="incident">
-      <header class="inc-head">
-        <p class="inc-tag">INCIDENT · SEV-1</p>
-        <h4>자동 업데이트 한 번에 전 서비스 26시간 19분 중단</h4>
-        <p class="inc-meta">영향: 가상 키 API · RAG DB · Gitea · Prometheus · 데이터 손실 0</p>
-      </header>
-      <div class="inc-body">
-        <div class="inc-col">
-          <p class="inc-label">원인 추적</p>
-          <ol class="trace">
-            <li>load average 약 9,100인데 CPU 사용률은 2%. 프로세스가 I/O 대기(D state)에 묶였다고 판단</li>
-            <li>영향받은 서비스의 공통점은 모두 <code>nfs-csi</code> PVC. <code>node_nfsd_packets_total</code>이 멈춰 있음</li>
-            <li><code>journalctl</code>: <code>rpc.nfsd</code>가 <code>errno 12</code>로 기동 실패</li>
-            <li>재시작 주체는 사람이 아니라 <code>unattended-upgrades</code> + <code>needrestart</code>. 58일 무재부팅으로 커널 메모리 단편화</li>
-            <li>알림이 없던 이유: Prometheus도 같은 NFS 위에 있었고, Alertmanager receiver가 <code>null</code></li>
-          </ol>
-        </div>
-        <div class="inc-col">
-          <p class="inc-label">재발 방지</p>
-          <ul class="fix">
-            <li>자동 업데이트 비활성화, 패치는 점검 시간에 수동 적용 <span class="adr">ADR-043</span></li>
-            <li>새 커널에 RAID 드라이버가 없어 재부팅 시 부팅 불가 상태임을 발견. 커널 고정 + 드라이버 재빌드 절차 문서화 <span class="adr">ADR-044</span></li>
-            <li>단일 NFS·알림 부재는 Tier별 RTO/RPO와 8주 멀티노드 전환 계획에 편입 <span class="adr">ADR-045</span></li>
-          </ul>
-          <p class="lesson">감시 체계는 감시 대상과 분리되어야 한다.</p>
-        </div>
-      </div>
-    </article>
-
-    <h3 class="sub">운영 콘솔 <span class="sub-note">monitoring-web · React · socket.io · 1인 개발</span></h3>
-    <div class="console">
-      <div class="tabs" role="tablist" aria-label="운영 콘솔 화면">
-        <button role="tab" id="tab-dash" aria-selected="true" aria-controls="shot" data-src="assets/dashboard.png" data-cap="대시보드: 파드·배포·네임스페이스·경고 이벤트 요약과 리소스 사용량 Top 5">대시보드</button>
-        <button role="tab" id="tab-deploy" aria-selected="false" aria-controls="shot" data-src="assets/deploy-status.png" data-cap="배포 상태: ArgoCD Sync·Health와 '빌드 대비'. 배포된 이미지 태그(커밋 SHA)를 최근 성공 빌드와 비교해 push가 어느 단계에서 멈췄는지 보여줍니다">배포 상태</button>
-        <button role="tab" id="tab-build" aria-selected="false" aria-controls="shot" data-src="assets/builds.png" data-cap="빌드: Jenkins 빌드 대상 앱 전체의 최근 빌드와 성공 이력을 웹훅으로 실시간 반영">빌드</button>
-        <button role="tab" id="tab-gpu" aria-selected="false" aria-controls="shot" data-src="assets/monitoring-gpu.png" data-cap="GPU 모니터링: GPU별 사용률과 할당된 파드 매핑 (GPU Operator DCGM Exporter + PromQL)">GPU</button>
-        <button role="tab" id="tab-pod" aria-selected="false" aria-controls="shot" data-src="assets/pod-related.png" data-cap="Pod 상세: 소유 체인·Service·HTTPRoute·ConfigMap·Secret(이름만)·PVC와 직전 크래시 로그">Pod 진단</button>
-        <button role="tab" id="tab-logs" aria-selected="false" aria-controls="shot" data-src="assets/pod-logs.png" data-cap="Pod 로그: 에러만 보기 · 직전 컨테이너 · 검색 · 받기">Pod 로그</button>
-        <button role="tab" id="tab-yaml" aria-selected="false" aria-controls="shot" data-src="assets/namespace-yaml.png" data-cap="네임스페이스 YAML: 조회는 모든 네임스페이스, 수정은 개발 서비스만. ArgoCD가 관리하는 리소스는 읽기 전용이고 Secret은 다루지 않습니다">YAML 편집</button>
-      </div>
-      <figure class="shot-frame" role="tabpanel" id="shot" aria-labelledby="tab-dash">
-        <img id="shotImg" src="assets/dashboard.png" alt="운영 대시보드 화면" width="1440" height="900" loading="lazy">
-        <figcaption id="shotCap">대시보드: 파드·배포·네임스페이스·경고 이벤트 요약과 리소스 사용량 Top 5</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="sub">대표 의사결정 <span class="sub-note">53건 중 · 확정 29 · 부분 확정 7 · 제안 2 · 대기 15</span></h3>
-    <ul class="adr-list">
-      <li><span class="adr-no">007</span><p><b>Ingress 대신 Gateway API (Envoy Gateway)</b>네임스페이스 공용 Gateway를 재사용해 LB IP 절약</p></li>
-      <li><span class="adr-no">014</span><p><b>개발자 권한은 네임스페이스 범위 Role만</b>사업 간 권한 격리, ClusterRole 미사용, Secret 조회 불가</p></li>
-      <li><span class="adr-no">046</span><p><b>토큰을 Helm 밖 Secret으로 분리</b>Helm 부분 실패로 토큰이 빈 값으로 덮어써진 실제 사고</p></li>
-      <li><span class="adr-no">047</span><p><b>대시보드 데이터는 socket.io push</b>브라우저 수와 무관하게 클러스터 조회는 서버 한 곳</p></li>
-      <li><span class="adr-no">051</span><p><b>배포는 ArgoCD GitOps, 개발자 kubectl은 조회만</b>CI의 <code>helm upgrade</code>가 사실상 클러스터 쓰기 권한이었음</p></li>
-      <li><span class="adr-no">053</span><p><b>관리 도구는 조회 전체·수정 최소</b>관리 도구가 자기 자신(<code>infra</code>)을 수정할 수 없게 설계</p></li>
-    </ul>
-
-    <h3 class="sub">저장소</h3>
-    <ul class="repos">
-      <li><a href="https://github.com/milk024/k8s-manager"><b>k8s-manager</b><span>관리 서버 · 인프라 매니페스트 · ADR 53건</span><i>Node.js</i></a></li>
-      <li><a href="https://github.com/milk024/admin-manager"><b>admin-manager</b><span>고권한 작업 분리 서버 · kubeconfig 발급 · 감사 로그</span><i>Express · JWT</i></a></li>
-      <li><a href="https://github.com/milk024/k8s-monitoring-web"><b>k8s-monitoring-web</b><span>운영 콘솔 · 빌드/배포/Pod 진단/YAML 편집</span><i>React · Vite</i></a></li>
-      <li><a href="https://github.com/milk024/k8s-terraform-role"><b>k8s-terraform-role</b><span>팀별 RBAC 코드화 · import 후 plan 0 diff</span><i>Terraform</i></a></li>
-      <li><a href="https://github.com/milk024/deploy-infra"><b>deploy-infra</b><span>infra 네임스페이스 GitOps 저장소</span><i>Helm · ArgoCD</i></a></li>
-      <li><a href="https://github.com/milk024/deploy-rag"><b>deploy-rag</b><span>rag-system GitOps 저장소 · PR 승인 필수</span><i>Helm · ArgoCD</i></a></li>
-      <li><a href="https://github.com/milk024/deploy-vkey"><b>deploy-vkey</b><span>vkey-system GitOps 저장소 · PR 승인 필수</span><i>Helm · ArgoCD</i></a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ S-04 KDT ============ -->
-<section class="sheet" id="kdt">
-  <div class="wrap">
-    <header class="sheet-head">
-      <p class="sheet-no">S-04</p>
-      <div>
-        <h2>EC2 3-Tier에서 EKS GitOps · 멀티클라우드까지</h2>
+        <h2>AWS EC2 3-Tier에서 EKS GitOps · 멀티클라우드 DR까지</h2>
         <p class="sheet-sub sheet-sub--wide">비트 클라우드 6기 AWS 3팀 · 같은 서비스를 EC2 → 컨테이너 → Kubernetes → EKS + Azure DR로 세 단계에 걸쳐 고도화</p>
       </div>
       <dl class="meta">
         <div><dt>기간</dt><dd>2026.10 – 진행 중</dd></div>
-        <div><dt>역할</dt><dd>팀장 · GitOps/FinOps</dd></div>
+        <div><dt>역할</dt><dd>팀장 · 아키텍처 · GitOps</dd></div>
         <div><dt>구성</dt><dd>팀 6인 → 개인 → 팀 6인</dd></div>
       </dl>
     </header>
@@ -347,6 +136,23 @@
       <div><p class="bn">541.7<small>RPS</small></p><p>피크 유지 중 WAS·WEB·DB·AZ 장애 순차 주입 · p95 256ms · RPO 0<br><span>중간 · 부하·장애 시험 직접 수행 · 시연 영상 제작</span></p></div>
       <div><p class="bn">4<small>단계</small></p><p>로컬 → Docker → kubeadm → EKS, 같은 시나리오로 모두 통과<br><span>개인 · scenario.sh S1–S9 · RDS failover 후에도 통과</span></p></div>
       <div><p class="bn">12<small>스택</small></p><p>AWS · Azure 인프라를 스택별 state로 분리, PR plan → 승인 → apply로만 변경<br><span>최종 · aws-3-terraform · 브랜치 전략 · CODEOWNERS · 워크플로 직접 설계</span></p></div>
+    </div>
+
+
+    <h3 class="sub">AWS Well-Architected 관점으로 본 결과</h3>
+    <div class="decisions" style="margin-top:16px">
+      <div class="dec">
+        <p class="dec-q">안정성</p>
+        <p>RDS Multi-AZ · ASG ELB 헬스 체크 · AZ당 1대 이상 · 요청 수 기준 확장. 541.7 RPS 부하 중 WAS · WEB · DB · AZ 장애를 주입해 영향 31–48초, RPO 0을 확인했고, 최종 단계는 AWS Primary + Azure Pilot Light DR로 설계했습니다.</p>
+      </div>
+      <div class="dec">
+        <p class="dec-q">보안</p>
+        <p>정적 자격 증명을 두지 않았습니다. CI는 GitHub OIDC로 ECR · ACR에 푸시하고, WAS는 IRSA 토큰으로 RDS Proxy에 IAM 인증하며, DB 비밀번호는 Secrets Manager에서 Proxy만 읽습니다. Pod는 PSA restricted · non-root로 실행합니다.</p>
+      </div>
+      <div class="dec">
+        <p class="dec-q">운영 우수성</p>
+        <p>모든 변경은 Git의 PR과 승인을 거칩니다. 인프라는 Terraform 12개 스택을 plan → 승인 → apply로만, 앱은 Argo CD가 동기화하고, 로컬 apply와 콘솔 직접 수정은 금지했습니다. Actions는 클러스터에 접근하지 않습니다.</p>
+      </div>
     </div>
 
     <h3 class="sub">세 단계로 본 변화</h3>
@@ -471,6 +277,238 @@
     <ul class="repos">
       <li><a href="https://github.com/kdt-6-aws-3"><b>kdt-6-aws-3</b><span>Organization · 7 저장소 · 중간 (middle-project-was · web) · 개인 단계 (container · k8s-deploy · k8s-terraform)</span><i>EC2 · Docker · K8s</i></a></li>
       <li><a href="https://github.com/aws-3-final-project"><b>aws-3-final-project</b><span>Organization · 4 저장소 · 최종 (aws-3-web · aws-3-was CI · aws-3-deploy GitOps · aws-3-terraform IaC)</span><i>EKS · Argo CD · Azure</i></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ S-04 INFRA ============ -->
+<section class="sheet" id="infra">
+  <div class="wrap">
+    <header class="sheet-head">
+      <p class="sheet-no">S-04</p>
+      <div>
+        <h2>GPU 기반 Kubernetes 플랫폼 구축·운영</h2>
+        <p class="sheet-sub">대학혁신지원사업 · AI 문서작성 RAG 시스템과 API 가상 키 발급·관리 시스템이 올라가는 클러스터</p>
+      </div>
+      <dl class="meta">
+        <div><dt>기간</dt><dd>2026.06 – 운영 중</dd></div>
+        <div><dt>역할</dt><dd>인프라 총괄 (Admin)</dd></div>
+        <div><dt>환경</dt><dd>128 thread · 512 GB · L40S ×4</dd></div>
+      </dl>
+    </header>
+
+    <div class="intro-cols">
+      <p>kubeadm 설치 이후의 네트워크, 배포, 관측성, 권한 체계, 개발자 환경을 직접 구축했습니다. 목표는 하나였습니다. 두 개발팀이 서로 간섭하지 않고, 인프라 담당자를 기다리지 않고 스스로 개발하고 배포할 수 있는 환경입니다.</p>
+      <p>랙이 하나뿐이라 노드를 늘려도 랙 자체가 단일 장애점(SPOF)으로 남아, HA 조건을 충족할 수 없었습니다. 그래서 1단계는 단일 노드 PoC로 범위를 좁혀 1주일 안에 두 서비스를 먼저 올리고, 장애 시 전체 중단 리스크는 문서에 명시했습니다. 멀티 노드 HA와 사업별 랙 분리는 2단계 설계로 미리 준비해 두었습니다.</p>
+    </div>
+
+    <h3 class="sub">아키텍처</h3>
+    <figure class="diagram">
+      <div class="scroll-x">
+        <svg viewBox="0 0 960 520" role="img" aria-label="단일 GPU 노드 위의 Kubernetes 클러스터 구성도">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker>
+          </defs>
+          <!-- actors -->
+          <g class="actor">
+            <rect x="16" y="100" width="128" height="56" rx="2"/>
+            <text x="80" y="124">학생 · 사용자</text>
+            <text x="80" y="142" class="t-s">vkey 100명</text>
+            <rect x="16" y="290" width="128" height="56" rx="2"/>
+            <text x="80" y="314">개발자</text>
+            <text x="80" y="332" class="t-s">2개 팀 · 8명</text>
+          </g>
+          <!-- node frame -->
+          <rect x="180" y="16" width="764" height="488" class="frame"/>
+          <text x="196" y="38" class="frame-label">GPU 단일 노드 · kubeadm · Calico · MetalLB L2</text>
+
+          <!-- gateway -->
+          <g class="box accent">
+            <rect x="200" y="98" width="150" height="62"/>
+            <text x="275" y="124">Envoy Gateway</text>
+            <text x="275" y="142" class="t-s">Gateway API · TLS</text>
+          </g>
+
+          <!-- services -->
+          <g class="grp"><rect x="390" y="56" width="250" height="152"/><text x="402" y="74" class="grp-label">사업 서비스</text></g>
+          <g class="box"><rect x="404" y="86" width="222" height="50"/><text x="515" y="108">vkey-system</text><text x="515" y="125" class="t-s">web · server · Postgres</text></g>
+          <g class="box"><rect x="404" y="146" width="222" height="50"/><text x="515" y="168">rag-system</text><text x="515" y="185" class="t-s">web · server(GPU) · pgvector</text></g>
+
+          <!-- llm -->
+          <g class="grp"><rect x="676" y="56" width="252" height="152"/><text x="688" y="74" class="grp-label">llm-serving · KServe + llm-d</text></g>
+          <g class="box"><rect x="690" y="86" width="224" height="34"/><text x="802" y="108">Envoy AI Gateway → scheduler</text></g>
+          <g class="box gpu"><rect x="690" y="134" width="106" height="60"/><text x="743" y="158">vLLM #1</text><text x="743" y="176" class="t-s">GPU</text></g>
+          <g class="box gpu"><rect x="808" y="134" width="106" height="60"/><text x="861" y="158">vLLM #2</text><text x="861" y="176" class="t-s">GPU</text></g>
+
+          <!-- cicd -->
+          <g class="grp"><rect x="200" y="256" width="440" height="108"/><text x="212" y="274" class="grp-label">CI/CD · GitOps</text></g>
+          <g class="box"><rect x="214" y="290" width="120" height="58"/><text x="274" y="314">Gitea</text><text x="274" y="331" class="t-s">Repo · Registry</text></g>
+          <g class="box"><rect x="378" y="290" width="112" height="58"/><text x="434" y="314">Jenkins</text><text x="434" y="331" class="t-s">팀별 Kaniko</text></g>
+          <g class="box accent"><rect x="514" y="290" width="112" height="58"/><text x="570" y="314">ArgoCD</text><text x="570" y="331" class="t-s">prune · selfHeal</text></g>
+
+          <!-- infra -->
+          <g class="grp"><rect x="676" y="256" width="252" height="108"/><text x="688" y="274" class="grp-label">infra · 자체 개발</text></g>
+          <g class="box mine"><rect x="690" y="286" width="106" height="30"/><text x="743" y="306">k8s-manager</text></g>
+          <g class="box mine"><rect x="808" y="286" width="106" height="30"/><text x="861" y="306">admin-manager</text></g>
+          <g class="box mine"><rect x="690" y="324" width="224" height="30"/><text x="802" y="344">monitoring-web</text></g>
+
+          <!-- monitoring + storage -->
+          <g class="grp"><rect x="200" y="400" width="260" height="88"/><text x="212" y="418" class="grp-label">monitoring</text></g>
+          <g class="box"><rect x="214" y="428" width="128" height="46"/><text x="278" y="450">Prometheus</text><text x="278" y="466" class="t-s">Alertmanager</text></g>
+          <g class="box"><rect x="352" y="428" width="94" height="46"/><text x="399" y="450">GPU Operator</text><text x="399" y="466" class="t-s">DCGM</text></g>
+          <g class="box store"><rect x="490" y="420" width="150" height="62"/><text x="565" y="444">nfs-csi</text><text x="565" y="462" class="t-s">loopback NFS 7.6 TB</text></g>
+          <g class="box warn"><rect x="676" y="400" width="252" height="88"/><text x="802" y="428" class="warn-t">단일 장애점</text><text x="802" y="448" class="t-s">노드·NFS 장애 = 전체 중단</text><text x="802" y="466" class="t-s">→ ADR-045 멀티노드 전환 계획</text></g>
+
+          <!-- edges -->
+          <g class="edge">
+            <path d="M144 128 H198" marker-end="url(#ah)"/>
+            <path d="M350 118 H380 V111 H402" marker-end="url(#ah)"/>
+            <path d="M350 140 H380 V171 H402" marker-end="url(#ah)"/>
+            <path d="M626 171 H658 V103 H688" marker-end="url(#ah)"/>
+            <path d="M144 318 H212" marker-end="url(#ah)"/>
+            <path d="M334 310 H376" marker-end="url(#ah)"/>
+            <path d="M378 334 H336" marker-end="url(#ah)" class="dash"/>
+            <path d="M274 348 V382 H570 V350" marker-end="url(#ah)"/>
+            <path d="M570 290 V210" marker-end="url(#ah)" class="sync"/>
+            <path d="M626 319 H674" marker-end="url(#ah)" class="sync"/>
+          </g>
+          <text x="422" y="376" class="edge-label mid">push webhook</text>
+          <text x="578" y="244" class="edge-label acc">sync</text>
+          <text x="650" y="312" class="edge-label acc mid">sync</text>
+          <text x="355" y="303" class="edge-label mid">build</text>
+          <text x="357" y="347" class="edge-label mid">tag</text>
+        </svg>
+      </div>
+      <figcaption>개발자는 push만 합니다. Jenkins가 팀별 네임스페이스에서 이미지를 빌드하고 배포 저장소의 태그를 올리면, ArgoCD가 사업 서비스(vkey · rag)와 infra를 수 초 안에 맞춥니다.</figcaption>
+    </figure>
+
+    <h3 class="sub">CI/CD를 GitOps로 재구성</h3>
+    <div class="scroll-x">
+      <table class="compare">
+        <thead><tr><th scope="col">항목</th><th scope="col" class="before">이전</th><th scope="col">이후</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">빌드</th><td class="before">Gitea Actions + DinD Runner 1개 (privileged)</td><td>Jenkins + Kaniko, 팀별 빌드 네임스페이스 (privileged 없음)</td></tr>
+          <tr><th scope="row">배포</th><td class="before">CI가 kubeconfig로 <code>helm upgrade</code></td><td>CI는 이미지 태그만 커밋, ArgoCD가 동기화</td></tr>
+          <tr><th scope="row">개발자 권한</th><td class="before">클러스터에 배포 가능</td><td>조회·디버깅만. 배포는 PR → 승인 → ArgoCD</td></tr>
+          <tr><th scope="row">반영 대기</th><td class="before">ArgoCD 폴링 최대 약 4분</td><td>Gitea push 웹훅으로 수 초</td></tr>
+          <tr><th scope="row">권한 원본</th><td class="before">엑셀 대장 + 수작업 <code>kubectl apply</code></td><td>Terraform 코드. import 후 <code>plan</code> 차이 0건</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <h3 class="sub">클라우드로 옮기면 <span class="sub-note">같은 설계를 AWS 서비스로 대응 · 일부는 AWS 프로젝트에 이미 반영</span></h3>
+    <div class="scroll-x">
+      <table class="compare stages">
+        <thead><tr><th scope="col">영역</th><th scope="col">지금 (온프레미스)</th><th scope="col">AWS 대응</th><th scope="col">가져가는 설계 판단</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">진입점</th><td>MetalLB L2 + Envoy Gateway</td><td>NLB + Envoy Gateway <small>(EKS 단계에서 적용)</small></td><td>Gateway API 공용 Gateway · TLS 종료 위치</td></tr>
+          <tr><th scope="row">빌드 · 레지스트리</th><td>Jenkins Kaniko · Gitea Registry</td><td>GitHub Actions (OIDC) · ECR <small>(적용)</small></td><td>privileged 없는 빌드 · 불변 이미지 태그</td></tr>
+          <tr><th scope="row">배포</th><td>ArgoCD · 배포 저장소 분리</td><td>Argo CD on EKS · App of Apps <small>(적용)</small></td><td>CI는 태그만 커밋, 클러스터 쓰기 권한 분리</td></tr>
+          <tr><th scope="row">권한</th><td>네임스페이스 Role · Terraform</td><td>IAM · IRSA · EKS Access Entry</td><td>최소 권한을 코드로 관리</td></tr>
+          <tr><th scope="row">스토리지</th><td>nfs-csi (단일 NFS)</td><td>EBS CSI · EFS · RDS Multi-AZ</td><td>단일 NFS가 전체 중단으로 이어진 SEV-1 → 관리형 · Multi-AZ 선택 근거</td></tr>
+          <tr><th scope="row">관측</th><td>Prometheus · Alertmanager (같은 노드)</td><td>모니터링 NodePool 분리 · CloudWatch <small>(분리 적용)</small></td><td>감시 체계는 감시 대상과 분리</td></tr>
+          <tr><th scope="row">가용성</th><td>단일 노드 · 단일 랙</td><td>Multi-AZ · ASG · 관리형 컨트롤 플레인</td><td>Tier별 RTO/RPO 먼저 정의</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">고친 것들, 숫자로</h3>
+    <div class="ledger" role="list">
+      <div class="lg" role="listitem">
+        <p class="lg-name">CI 실패율</p>
+        <div class="lg-bars"><span class="b before" style="--w:100%"></span><span class="b after" style="--w:16.9%"></span></div>
+        <p class="lg-val"><s>13.0%</s> → <b>2.2%</b> <small>8월 → 10월</small></p>
+      </div>
+      <div class="lg" role="listitem">
+        <p class="lg-name">GPU 드라이버 재시작</p>
+        <div class="lg-bars"><span class="b before" style="--w:100%"></span><span class="b after" style="--w:0%"></span></div>
+        <p class="lg-val"><s>219회</s> → <b>0회</b> <small>DNS 장애로 커널 헤더 미수신</small></p>
+      </div>
+      <div class="lg" role="listitem">
+        <p class="lg-name">빌드 요약 API 응답</p>
+        <div class="lg-bars"><span class="b before" style="--w:100%"></span><span class="b after" style="--w:9.1%"></span></div>
+        <p class="lg-val"><s>약 55초</s> → <b>약 5초</b> <small>순차 탐색 + 캐시</small></p>
+      </div>
+      <div class="lg" role="listitem">
+        <p class="lg-name">빌드 캐시 디스크 점유</p>
+        <div class="lg-bars"><span class="b before" style="--w:100%"></span><span class="b after" style="--w:0%"></span></div>
+        <p class="lg-val"><s>248 GB</s> → <b>0</b> <small>DinD → Kaniko</small></p>
+      </div>
+      <div class="lg up" role="listitem">
+        <p class="lg-name">GPU 지표 수집</p>
+        <div class="lg-bars"><span class="b before" style="--w:0%"></span><span class="b after" style="--w:100%"></span></div>
+        <p class="lg-val"><s>0장</s> → <b>4장 전체</b> <small>ServiceMonitor 라벨 오류</small></p>
+      </div>
+      <p class="ledger-note">막대는 행마다 큰 값을 100%로 둔 비율입니다. 자동 배포 269회 중 성공률 93%, push부터 배포 완료까지 중앙값 38초 (10주간).</p>
+    </div>
+
+    <h3 class="sub">장애 보고서</h3>
+    <article class="incident">
+      <header class="inc-head">
+        <p class="inc-tag">INCIDENT · SEV-1</p>
+        <h4>자동 업데이트 한 번에 전 서비스 26시간 19분 중단</h4>
+        <p class="inc-meta">영향: 가상 키 API · RAG DB · Gitea · Prometheus · 데이터 손실 0</p>
+      </header>
+      <div class="inc-body">
+        <div class="inc-col">
+          <p class="inc-label">원인 추적</p>
+          <ol class="trace">
+            <li>load average 약 9,100인데 CPU 사용률은 2%. 프로세스가 I/O 대기(D state)에 묶였다고 판단</li>
+            <li>영향받은 서비스의 공통점은 모두 <code>nfs-csi</code> PVC. <code>node_nfsd_packets_total</code>이 멈춰 있음</li>
+            <li><code>journalctl</code>: <code>rpc.nfsd</code>가 <code>errno 12</code>로 기동 실패</li>
+            <li>재시작 주체는 사람이 아니라 <code>unattended-upgrades</code> + <code>needrestart</code>. 58일 무재부팅으로 커널 메모리 단편화</li>
+            <li>알림이 없던 이유: Prometheus도 같은 NFS 위에 있었고, Alertmanager receiver가 <code>null</code></li>
+          </ol>
+        </div>
+        <div class="inc-col">
+          <p class="inc-label">재발 방지</p>
+          <ul class="fix">
+            <li>자동 업데이트 비활성화, 패치는 점검 시간에 수동 적용 <span class="adr">ADR-043</span></li>
+            <li>새 커널에 RAID 드라이버가 없어 재부팅 시 부팅 불가 상태임을 발견. 커널 고정 + 드라이버 재빌드 절차 문서화 <span class="adr">ADR-044</span></li>
+            <li>단일 NFS·알림 부재는 Tier별 RTO/RPO와 8주 멀티노드 전환 계획에 편입 <span class="adr">ADR-045</span></li>
+          </ul>
+          <p class="lesson">감시 체계는 감시 대상과 분리되어야 한다.</p>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="sub">운영 콘솔 <span class="sub-note">monitoring-web · React · socket.io · 1인 개발</span></h3>
+    <div class="console">
+      <div class="tabs" role="tablist" aria-label="운영 콘솔 화면">
+        <button role="tab" id="tab-dash" aria-selected="true" aria-controls="shot" data-src="assets/dashboard.png" data-cap="대시보드: 파드·배포·네임스페이스·경고 이벤트 요약과 리소스 사용량 Top 5">대시보드</button>
+        <button role="tab" id="tab-deploy" aria-selected="false" aria-controls="shot" data-src="assets/deploy-status.png" data-cap="배포 상태: ArgoCD Sync·Health와 '빌드 대비'. 배포된 이미지 태그(커밋 SHA)를 최근 성공 빌드와 비교해 push가 어느 단계에서 멈췄는지 보여줍니다">배포 상태</button>
+        <button role="tab" id="tab-build" aria-selected="false" aria-controls="shot" data-src="assets/builds.png" data-cap="빌드: Jenkins 빌드 대상 앱 전체의 최근 빌드와 성공 이력을 웹훅으로 실시간 반영">빌드</button>
+        <button role="tab" id="tab-gpu" aria-selected="false" aria-controls="shot" data-src="assets/monitoring-gpu.png" data-cap="GPU 모니터링: GPU별 사용률과 할당된 파드 매핑 (GPU Operator DCGM Exporter + PromQL)">GPU</button>
+        <button role="tab" id="tab-pod" aria-selected="false" aria-controls="shot" data-src="assets/pod-related.png" data-cap="Pod 상세: 소유 체인·Service·HTTPRoute·ConfigMap·Secret(이름만)·PVC와 직전 크래시 로그">Pod 진단</button>
+        <button role="tab" id="tab-logs" aria-selected="false" aria-controls="shot" data-src="assets/pod-logs.png" data-cap="Pod 로그: 에러만 보기 · 직전 컨테이너 · 검색 · 받기">Pod 로그</button>
+        <button role="tab" id="tab-yaml" aria-selected="false" aria-controls="shot" data-src="assets/namespace-yaml.png" data-cap="네임스페이스 YAML: 조회는 모든 네임스페이스, 수정은 개발 서비스만. ArgoCD가 관리하는 리소스는 읽기 전용이고 Secret은 다루지 않습니다">YAML 편집</button>
+      </div>
+      <figure class="shot-frame" role="tabpanel" id="shot" aria-labelledby="tab-dash">
+        <img id="shotImg" src="assets/dashboard.png" alt="운영 대시보드 화면" width="1440" height="900" loading="lazy">
+        <figcaption id="shotCap">대시보드: 파드·배포·네임스페이스·경고 이벤트 요약과 리소스 사용량 Top 5</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">대표 의사결정 <span class="sub-note">53건 중 · 확정 29 · 부분 확정 7 · 제안 2 · 대기 15</span></h3>
+    <ul class="adr-list">
+      <li><span class="adr-no">007</span><p><b>Ingress 대신 Gateway API (Envoy Gateway)</b>네임스페이스 공용 Gateway를 재사용해 LB IP 절약</p></li>
+      <li><span class="adr-no">014</span><p><b>개발자 권한은 네임스페이스 범위 Role만</b>사업 간 권한 격리, ClusterRole 미사용, Secret 조회 불가</p></li>
+      <li><span class="adr-no">046</span><p><b>토큰을 Helm 밖 Secret으로 분리</b>Helm 부분 실패로 토큰이 빈 값으로 덮어써진 실제 사고</p></li>
+      <li><span class="adr-no">047</span><p><b>대시보드 데이터는 socket.io push</b>브라우저 수와 무관하게 클러스터 조회는 서버 한 곳</p></li>
+      <li><span class="adr-no">051</span><p><b>배포는 ArgoCD GitOps, 개발자 kubectl은 조회만</b>CI의 <code>helm upgrade</code>가 사실상 클러스터 쓰기 권한이었음</p></li>
+      <li><span class="adr-no">053</span><p><b>관리 도구는 조회 전체·수정 최소</b>관리 도구가 자기 자신(<code>infra</code>)을 수정할 수 없게 설계</p></li>
+    </ul>
+
+    <h3 class="sub">저장소</h3>
+    <ul class="repos">
+      <li><a href="https://github.com/milk024/k8s-manager"><b>k8s-manager</b><span>관리 서버 · 인프라 매니페스트 · ADR 53건</span><i>Node.js</i></a></li>
+      <li><a href="https://github.com/milk024/admin-manager"><b>admin-manager</b><span>고권한 작업 분리 서버 · kubeconfig 발급 · 감사 로그</span><i>Express · JWT</i></a></li>
+      <li><a href="https://github.com/milk024/k8s-monitoring-web"><b>k8s-monitoring-web</b><span>운영 콘솔 · 빌드/배포/Pod 진단/YAML 편집</span><i>React · Vite</i></a></li>
+      <li><a href="https://github.com/milk024/k8s-terraform-role"><b>k8s-terraform-role</b><span>팀별 RBAC 코드화 · import 후 plan 0 diff</span><i>Terraform</i></a></li>
+      <li><a href="https://github.com/milk024/deploy-infra"><b>deploy-infra</b><span>infra 네임스페이스 GitOps 저장소</span><i>Helm · ArgoCD</i></a></li>
+      <li><a href="https://github.com/milk024/deploy-rag"><b>deploy-rag</b><span>rag-system GitOps 저장소 · PR 승인 필수</span><i>Helm · ArgoCD</i></a></li>
+      <li><a href="https://github.com/milk024/deploy-vkey"><b>deploy-vkey</b><span>vkey-system GitOps 저장소 · PR 승인 필수</span><i>Helm · ArgoCD</i></a></li>
     </ul>
   </div>
 </section>
