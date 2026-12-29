@@ -356,10 +356,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ===== Stack ===== */
 .stack { border-top: 1.5px solid var(--ink); }
-.layer { display: grid; grid-template-columns: 160px minmax(0, 1fr) 96px; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.layer-name { font-family: var(--f-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+.layer { display: grid; grid-template-columns: 190px minmax(0, 1fr) 112px; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.layer-name { font-family: var(--f-mono); font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
 .layer-items { font-size: 16px; }
-.layer-where { font-family: var(--f-mono); font-size: 11px; color: var(--ink-2); text-align: right; }
+.layer-where { font-family: var(--f-mono); font-size: 11px; color: var(--ink-2); text-align: right; white-space: nowrap; }
 
 /* ===== Record ===== */
 .record { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
