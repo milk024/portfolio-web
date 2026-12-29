@@ -144,27 +144,78 @@
       </div>
     </div>
 
-    <h3 class="sub">세 단계로 본 변화</h3>
-    <div class="scroll-x">
-      <table class="compare stages">
-        <thead><tr><th scope="col">항목</th><th scope="col">① 중간 <span class="tag">팀</span></th><th scope="col">② 개인 <span class="tag solo">개인</span></th><th scope="col">③ 최종 <span class="tag">팀</span> 진행 중</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">기간</th><td>2026.10.19 – 11.02</td><td>2026.11.09 – 11.23</td><td>2026.12.16 – 2027.01.18</td></tr>
-          <tr><th scope="row">아키텍처</th><td>VM 기반 3-Tier · WEB · WAS 계층을 내부 ALB로 분리</td><td>컨테이너 · 단일 클러스터 · Gateway API로 진입점 단일화</td><td>GitOps 기반 멀티클라우드 · AWS Primary + Azure Pilot Light (Active-Standby)</td></tr>
-          <tr><th scope="row">네트워크</th><td>2개 AZ (2a · 2c) · 외부 ALB → WEB → 내부 ALB → WAS → RDS</td><td>public 2 · EKS private 2 · RDS private 2 서브넷 분리 · Regional NAT · S3 Gateway Endpoint</td><td>public 2 · app 3 AZ (/20, Pod IP 여유) · DB 2 · Interface Endpoint 8종 (ECR · STS · EKS Auth · Logs · SSM 등)으로 NAT 경유 최소화</td></tr>
-          <tr><th scope="row">장애 격리</th><td>AZ당 1대 이상 · ASG ELB 헬스 체크로 인스턴스 단위 교체</td><td>Pod 재스케줄 · RDS Proxy로 DB 장애 조치를 앱에서 숨김</td><td>워크로드 AZ a · b / 모니터링 AZ c NodePool 분리 · 리전 · 클라우드 단위 DR</td></tr>
-          <tr><th scope="row">확장 · 상태</th><td>인스턴스 단위 · 대상당 요청 수 기준 확장 · 교체 후 정상화 약 7분</td><td>Pod 단위 · 노드는 EKS Auto Mode가 자동 공급</td><td>Pod + NodePool 단위 · 세션을 Redis로 분리해 WAS 무상태화</td></tr>
-          <tr><th scope="row">실행 환경</th><td>EC2 + ASG (2개 AZ · 요청 수 기준 확장)</td><td>로컬 → Docker → kubeadm (Calico) → EKS Auto Mode</td><td>EKS Auto Mode (워크로드 · 모니터링 NodePool 분리) + Azure AKS DR</td></tr>
-          <tr><th scope="row">진입점</th><td>ALB → Apache → Internal ALB</td><td>Route 53 → NLB → Envoy Gateway</td><td>Route 53 → NLB → Envoy Gateway (TLS 종료 · /api 요청 제한)</td></tr>
-          <tr><th scope="row">배포</th><td>AMI · 런치 템플릿 · SSM</td><td>Helm · 배포 저장소 분리</td><td>GitHub Actions (테스트 · Trivy · OIDC) → aws-3-deploy → Argo CD App of Apps</td></tr>
-          <tr><th scope="row">IaC</th><td>—</td><td>Terraform</td><td>Terraform AWS · Azure 6개 스택 · PR plan → 승인 → apply</td></tr>
-          <tr><th scope="row">데이터 · 비밀</th><td>RDS Multi-AZ</td><td>RDS Proxy (IRSA IAM 토큰) · Secrets Manager</td><td>RDS Proxy (IAM 인증) · Redis 세션 · External Secrets</td></tr>
-          <tr><th scope="row">관측성</th><td>CloudWatch 지표 · ASG 알람</td><td>로그 EFS PVC</td><td>Prometheus · Grafana · Alertmanager → Slack · Fluent Bit → Loki</td></tr>
-          <tr><th scope="row">검증</th><td>k6 급증 + 장애 주입 67분 · 영향 31–48초 · RPO 0</td><td>단계마다 같은 S1–S9 시나리오</td><td>CI/CD · GitOps · 모니터링 구축 완료 · DR 전환 훈련 예정</td></tr>
-          <tr><th scope="row">내가 한 일</th><td>팀장 · 아키텍처 설계 · IAM · 장애 전환 설계 · 부하·장애 시험 (실패율 54.2% → 1.23%) · 시연 영상</td><td>아키텍처 · 구축 전 과정 1인 · ADR 24건 · 트러블슈팅 23건</td><td>팀장 · 전체 아키텍처 설계 · GitFlow 전략 · 앱 CI · aws-3-deploy · Terraform 파이프라인</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <h3 class="sub">세 단계로 본 변화 <span class="sub-note">세 단계 모두 아키텍처 직접 설계</span></h3>
+    <figure class="diagram">
+      <div class="scroll-x">
+        <svg viewBox="0 0 960 530" role="img" aria-label="중간 VM 3-Tier, 개인 단일 EKS 클러스터, 최종 GitOps 멀티클라우드 아키텍처 비교">
+          <defs><marker id="ah0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+          <rect x="16" y="16" width="292" height="500" class="frame"/><text x="30" y="38" class="frame-label">① 중간 · 팀 · 2026.10 – 11</text><text x="30" y="60" style="text-anchor:start;font-size:15px;font-weight:700">VM 기반 3-Tier</text>
+          <g class="box "><rect x="82" y="74" width="160" height="38"/><text x="162" y="91">외부 ALB</text><text x="162" y="106" class="t-s">인터넷 진입</text></g>
+          <g class="grp"><rect x="26" y="124" width="132" height="244"/><text x="34" y="139" class="grp-label">AZ 2a</text></g>
+          <g class="grp"><rect x="166" y="124" width="132" height="244"/><text x="174" y="139" class="grp-label">AZ 2c</text></g>
+          <g class="box "><rect x="38" y="148" width="108" height="40"/><text x="92" y="166">WEB</text><text x="92" y="181" class="t-s">EC2 · ASG</text></g>
+          <g class="box "><rect x="178" y="148" width="108" height="40"/><text x="232" y="166">WEB</text><text x="232" y="181" class="t-s">EC2 · ASG</text></g>
+          <g class="box "><rect x="82" y="206" width="160" height="32"/><text x="162" y="227">내부 ALB</text></g>
+          <g class="box "><rect x="38" y="256" width="108" height="40"/><text x="92" y="274">WAS</text><text x="92" y="289" class="t-s">EC2 · ASG</text></g>
+          <g class="box "><rect x="178" y="256" width="108" height="40"/><text x="232" y="274">WAS</text><text x="232" y="289" class="t-s">EC2 · ASG</text></g>
+          <g class="box store"><rect x="38" y="316" width="108" height="40"/><text x="92" y="334">RDS</text><text x="92" y="349" class="t-s">Primary</text></g>
+          <g class="box store"><rect x="178" y="316" width="108" height="40"/><text x="232" y="334">RDS</text><text x="232" y="349" class="t-s">Standby</text></g>
+          <g class="box store"><rect x="26" y="384" width="272" height="36"/><text x="162" y="407">CloudWatch 지표 · ASG 알람</text></g>
+          <text x="30" y="446" class="t-s ko" style="text-anchor:start">교체 단위: 인스턴스 · 정상화 약 7분</text><text x="30" y="464" class="t-s ko" style="text-anchor:start">확장: 대상당 요청 수 기준 ASG</text><text x="30" y="482" class="t-s ko" style="text-anchor:start">검증: 541.7 RPS · 장애 영향 ≤48s · RPO 0</text><text x="30" y="500" class="t-s ko" style="text-anchor:start">내 역할: 팀장 · 아키텍처 · 부하·장애 시험</text>
+          <rect x="334" y="16" width="292" height="500" class="frame"/><text x="348" y="38" class="frame-label">② 개인 · 1인 · 2026.11</text><text x="348" y="60" style="text-anchor:start;font-size:15px;font-weight:700">컨테이너 · 단일 EKS 클러스터</text>
+          <g class="grp"><rect x="344" y="72" width="272" height="58"/><text x="352" y="87" class="grp-label">public ×2 · Regional NAT</text></g>
+          <g class="box "><rect x="430" y="94" width="140" height="34"/><text x="500" y="109">NLB</text><text x="500" y="124" class="t-s">Route 53</text></g>
+          <g class="grp"><rect x="344" y="140" width="272" height="156"/><text x="352" y="155" class="grp-label">private ×2 · EKS Auto Mode</text></g>
+          <g class="box "><rect x="410" y="160" width="140" height="38"/><text x="480" y="177">Envoy Gateway</text><text x="480" y="192" class="t-s">Gateway API</text></g>
+          <g class="box "><rect x="358" y="226" width="110" height="40"/><text x="413" y="244">WEB</text><text x="413" y="259" class="t-s">Pod</text></g>
+          <g class="box "><rect x="492" y="226" width="110" height="40"/><text x="547" y="244">WAS</text><text x="547" y="259" class="t-s">Pod · IRSA</text></g>
+          <g class="grp"><rect x="344" y="306" width="272" height="68"/><text x="352" y="321" class="grp-label">private ×2 · RDS</text></g>
+          <g class="box store"><rect x="358" y="324" width="110" height="40"/><text x="413" y="342">RDS</text><text x="413" y="357" class="t-s">DB 서브넷</text></g>
+          <g class="box mine"><rect x="492" y="324" width="110" height="40"/><text x="547" y="342">RDS Proxy</text><text x="547" y="357" class="t-s">IAM 토큰</text></g>
+          <g class="box store"><rect x="344" y="384" width="272" height="36"/><text x="480" y="407">Secrets Manager · S3 Gateway Endpoint</text></g>
+          <text x="348" y="446" class="t-s ko" style="text-anchor:start">교체 단위: Pod 재스케줄 · 노드 자동 공급</text><text x="348" y="464" class="t-s ko" style="text-anchor:start">배포: Helm · Terraform 수동 실행</text><text x="348" y="482" class="t-s ko" style="text-anchor:start">검증: 단계마다 S1–S9 시나리오 통과</text><text x="348" y="500" class="t-s ko" style="text-anchor:start">내 역할: 아키텍처 · 구축 전 과정 1인</text>
+          <rect x="652" y="16" width="292" height="500" class="frame"/><text x="666" y="38" class="frame-label">③ 최종 · 팀 · 2026.12 – 진행 중</text><text x="666" y="60" style="text-anchor:start;font-size:15px;font-weight:700">GitOps · 멀티클라우드 DR</text>
+          <g class="grp"><rect x="662" y="72" width="272" height="58"/><text x="670" y="87" class="grp-label">public ×2 · Regional NAT</text></g>
+          <g class="box "><rect x="728" y="94" width="140" height="34"/><text x="798" y="109">NLB</text><text x="798" y="124" class="t-s">Route 53</text></g>
+          <g class="grp"><rect x="662" y="140" width="272" height="156"/><text x="670" y="155" class="grp-label">app ×3 AZ (/20)</text></g>
+          <g class="box "><rect x="676" y="160" width="118" height="38"/><text x="735" y="177">Envoy Gateway</text><text x="735" y="192" class="t-s">TLS · 요청 제한</text></g>
+          <g class="box accent"><rect x="808" y="160" width="114" height="38"/><text x="865" y="177">Argo CD</text><text x="865" y="192" class="t-s">App of Apps</text></g>
+          <g class="box "><rect x="676" y="214" width="118" height="40"/><text x="735" y="232">WEB · WAS</text><text x="735" y="247" class="t-s">NodePool a · b</text></g>
+          <g class="box mine"><rect x="808" y="214" width="114" height="40"/><text x="865" y="232">Redis</text><text x="865" y="247" class="t-s">세션 분리</text></g>
+          <g class="box store"><rect x="702" y="262" width="92" height="28"/><text x="748" y="280" class="t-s">Endpoint 8종</text></g><g class="box "><rect x="808" y="262" width="114" height="28"/><text x="865" y="281">모니터링 · AZ c</text></g>
+          <g class="grp"><rect x="662" y="306" width="272" height="68"/><text x="670" y="321" class="grp-label">DB ×2</text></g>
+          <g class="box mine"><rect x="676" y="324" width="118" height="40"/><text x="735" y="342">RDS Proxy</text><text x="735" y="357" class="t-s">IAM 인증</text></g>
+          <g class="box store"><rect x="808" y="324" width="114" height="40"/><text x="865" y="342">RDS</text><text x="865" y="357" class="t-s">Multi-AZ</text></g>
+          <g class="box warn"><rect x="662" y="384" width="272" height="36"/><text x="798" y="407" class="warn-t">Azure AKS Pilot Light DR · 구축 중</text></g>
+          <text x="666" y="446" class="t-s ko" style="text-anchor:start">변경 경로: PR → 승인 → Argo CD · apply</text><text x="666" y="464" class="t-s ko" style="text-anchor:start">상태: 세션을 Redis로 분리해 WAS 무상태</text><text x="666" y="482" class="t-s ko" style="text-anchor:start">현황: CI/CD · GitOps · 모니터링 구축 완료</text><text x="666" y="500" class="t-s ko" style="text-anchor:start">내 역할: 팀장 · 전체 아키텍처 · 파이프라인</text>
+          <g class="edge">
+            <path d="M120 112 V130 H92 V146" marker-end="url(#ah0)"/>
+            <path d="M204 112 V130 H232 V146" marker-end="url(#ah0)"/>
+            <path d="M92 188 V196 H130 V204" marker-end="url(#ah0)"/>
+            <path d="M232 188 V196 H194 V204" marker-end="url(#ah0)"/>
+            <path d="M130 238 V246 H92 V254" marker-end="url(#ah0)"/>
+            <path d="M194 238 V246 H232 V254" marker-end="url(#ah0)"/>
+            <path d="M92 296 V314" marker-end="url(#ah0)"/>
+            <path d="M232 296 V306 H120 V314" marker-end="url(#ah0)"/>
+            <path d="M146 336 H176" marker-end="url(#ah0)" class="dash"/>
+            <path d="M540 128 V158" marker-end="url(#ah0)"/>
+            <path d="M450 198 V212 H413 V224" marker-end="url(#ah0)"/>
+            <path d="M468 246 H490" marker-end="url(#ah0)"/>
+            <path d="M547 266 V322" marker-end="url(#ah0)"/>
+            <path d="M492 344 H470" marker-end="url(#ah0)"/>
+            <path d="M785 128 V158" marker-end="url(#ah0)"/>
+            <path d="M735 198 V212" marker-end="url(#ah0)"/>
+            <path d="M794 234 H806" marker-end="url(#ah0)"/>
+            <path d="M850 198 V206 H780 V212" marker-end="url(#ah0)" class="sync"/>
+            <path d="M688 254 V300 H760 V322" marker-end="url(#ah0)"/>
+            <path d="M794 344 H806" marker-end="url(#ah0)"/>
+            <path d="M310 250 H330" marker-end="url(#ah0)"/>
+            <path d="M628 250 H648" marker-end="url(#ah0)"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption>같은 서비스를 세 번 다시 설계했습니다. ① 인스턴스 단위 3-Tier → ② Pod 단위 단일 클러스터 (서브넷 3계층 분리 · RDS Proxy) → ③ app 서브넷 3 AZ · NodePool 분리 · Redis 무상태화 · GitOps에 Azure Pilot Light DR을 더한 구조입니다.</figcaption>
+    </figure>
 
     <div class="decisions" style="margin-top:16px;grid-template-columns:repeat(2,1fr)">
       <div class="dec">
