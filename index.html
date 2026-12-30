@@ -148,7 +148,7 @@
       </div>
       <div class="dec">
         <p class="dec-q">보안</p>
-        <p>정적 자격 증명을 두지 않았습니다. CI는 GitHub OIDC로 ECR · ACR에 푸시하고, WAS는 IRSA 토큰으로 RDS Proxy에 IAM 인증하며, DB 비밀번호는 Secrets Manager에서 Proxy만 읽습니다. Pod는 PSA restricted · non-root로 실행합니다.</p>
+        <p>코드와 저장소에 자격 증명을 두지 않았습니다. CI는 GitHub OIDC로 ECR · ACR에 푸시하고, Pod는 EKS Pod Identity로 AWS 권한을 받으며, DB 비밀번호는 RDS 관리형 Secret(90일 자동 교체)을 External Secrets가 주입합니다. Pod는 PSA restricted · non-root로 실행합니다.</p>
       </div>
       <div class="dec">
         <p class="dec-q">운영 우수성</p>
@@ -196,7 +196,7 @@
           <g class="box mine"><rect x="808" y="214" width="114" height="40"/><text x="865" y="232">Redis</text><text x="865" y="247" class="t-s">세션 분리</text></g>
           <g class="box store"><rect x="702" y="262" width="92" height="28"/><text x="748" y="280" class="t-s">Endpoint 8종</text></g><g class="box "><rect x="808" y="262" width="114" height="28"/><text x="865" y="281">모니터링 · AZ c</text></g>
           <g class="grp"><rect x="662" y="306" width="272" height="68"/><text x="670" y="321" class="grp-label">DB ×2</text></g>
-          <g class="box mine"><rect x="676" y="324" width="118" height="40"/><text x="735" y="342">RDS Proxy</text><text x="735" y="357" class="t-s">IAM 인증</text></g>
+          <g class="box "><rect x="676" y="324" width="118" height="40"/><text x="735" y="342">Secrets Manager</text><text x="735" y="357" class="t-s">ESO 주입</text></g>
           <g class="box store"><rect x="808" y="324" width="114" height="40"/><text x="865" y="342">RDS</text><text x="865" y="357" class="t-s">Multi-AZ</text></g>
           <g class="box warn"><rect x="662" y="384" width="272" height="36"/><text x="798" y="407" class="warn-t">Azure AKS Pilot Light DR · 구축 중</text></g>
           <text x="666" y="446" class="t-s ko" style="text-anchor:start">변경 경로: PR → 승인 → Argo CD · apply</text><text x="666" y="464" class="t-s ko" style="text-anchor:start">상태: 세션을 Redis로 분리해 WAS 무상태</text><text x="666" y="482" class="t-s ko" style="text-anchor:start">현황: CI/CD · GitOps · 모니터링 구축 완료</text><text x="666" y="500" class="t-s ko" style="text-anchor:start">내 역할: 팀장 · 전체 아키텍처 · 파이프라인</text>
@@ -219,8 +219,8 @@
             <path d="M735 198 V212" marker-end="url(#ah0)"/>
             <path d="M794 234 H806" marker-end="url(#ah0)"/>
             <path d="M850 198 V206 H780 V212" marker-end="url(#ah0)" class="sync"/>
-            <path d="M688 254 V300 H760 V322" marker-end="url(#ah0)"/>
-            <path d="M794 344 H806" marker-end="url(#ah0)"/>
+            <path d="M688 254 V300 H865 V322" marker-end="url(#ah0)"/>
+            <path d="M806 344 H796" marker-end="url(#ah0)" class="dash"/>
             <path d="M310 250 H330" marker-end="url(#ah0)"/>
             <path d="M628 250 H648" marker-end="url(#ah0)"/>
           </g>
@@ -265,7 +265,7 @@
           <g class="box"><rect x="796" y="56" width="132" height="56"/><text x="862" y="80">WEB · WAS</text><text x="862" y="97" class="t-s">워크로드 AZ a · b</text></g>
           <g class="box"><rect x="496" y="136" width="120" height="56"/><text x="556" y="160">External Secrets</text><text x="556" y="177" class="t-s">Secrets Manager</text></g>
           <g class="box mine"><rect x="640" y="136" width="132" height="56"/><text x="706" y="160">Redis</text><text x="706" y="177" class="t-s">Spring Session</text></g>
-          <g class="box store"><rect x="796" y="136" width="132" height="56"/><text x="862" y="160">RDS Proxy</text><text x="862" y="177" class="t-s">IAM 인증 · Multi-AZ</text></g>
+          <g class="box store"><rect x="796" y="136" width="132" height="56"/><text x="862" y="160">RDS</text><text x="862" y="177" class="t-s">Multi-AZ · 관리형 비밀</text></g>
 
           <g class="grp"><rect x="490" y="212" width="444" height="170"/><text x="502" y="230" class="grp-label">모니터링 NodePool (AZ c) · 팀 공동</text></g>
           <g class="box"><rect x="502" y="244" width="114" height="52"/><text x="559" y="266">Fluent Bit</text><text x="559" y="282" class="t-s">로그 수집</text></g>
