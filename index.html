@@ -634,7 +634,7 @@
       <p class="sheet-no">S-06</p>
       <div>
         <h2>T.I.M.O.A 코딩 협업 플랫폼</h2>
-        <p class="sheet-sub sheet-sub--wide">우송 비트 고급 과정 · VS Live Share, Notion, Slack, Discord를 하나로 묶은 실시간 협업 데스크탑 앱</p>
+        <p class="sheet-sub sheet-sub--wide">우송 비트 고급 과정 · VS Live Share, Discord, Notion, Trello를 하나로 묶은 실시간 협업 데스크탑 앱</p>
       </div>
       <dl class="meta">
         <div><dt>기간</dt><dd>2025.06 – 2025.12</dd></div>
@@ -706,6 +706,25 @@
         <p>착수 전 경쟁 솔루션을 분석해 UX 프로토타입과 사용자 가이드라인을 만들고, 서버 간 Contract를 먼저 정의했습니다. 팀원이 서로의 구현을 기다리지 않고 병렬로 개발했습니다.</p>
       </div>
     </div>
+
+    <h3 class="sub">주요 기능 <span class="sub-note">직접 담당 · Proxy · Document · Code · Voice 서버</span></h3>
+    <ul class="adr-list">
+      <li><span class="adr-no">CODE</span><p><b>실시간 코드 동시 편집</b>Eclipse Theia IDE + Y.js · 여러 사용자의 커서 위치 실시간 표시</p></li>
+      <li><span class="adr-no">DOC</span><p><b>블록 문서 동시 편집</b>Notionblock.js + Y.js · 슬래시 커맨드 · 네트워크 단절 후 상태 자동 복원</p></li>
+      <li><span class="adr-no">VOICE</span><p><b>팀 음성 통화</b>MediaSoup SFU · Transport · Producer · Consumer · Room 구조 · OPUS 48kHz</p></li>
+      <li><span class="adr-no">CHAT</span><p><b>채팅 · WBS · 칸반 대시보드</b>REST로 요청, SSE로 변경 알림 · 파일 · 이미지는 S3</p></li>
+    </ul>
+
+    <h3 class="sub">고도화 의사결정 <span class="sub-note">ADR 15건 중</span></h3>
+    <ul class="adr-list">
+      <li><span class="adr-no">002</span><p><b>NGINX 대신 Node.js로 Reverse Proxy 직접 구현</b>헬스체크 결과로 런타임에 라우팅 갱신 · 장애 서버 자동 제외 · 복구 시 재편입, HTTP와 WebSocket Upgrade를 한곳에서 중계</p></li>
+      <li><span class="adr-no">005</span><p><b>문서 서버 Spring Boot + STOMP → Node.js + Y.js</b>OT를 직접 구현하는 대신 검증된 CRDT로 충돌 병합 · 커서 공유 · 재연결 복원 확보</p></li>
+      <li><span class="adr-no">006</span><p><b>코드 에디터 Monaco + 자체 LSP → Eclipse Theia</b>언어마다 LSP 서버를 붙이던 구조를 없애고 VS Code Extension으로 언어 확장</p></li>
+      <li><span class="adr-no">008</span><p><b>STOMP 완전 제거</b>쓰임이 사라진 계층을 걷어내 통신을 REST · SSE · WebSocket(Y.js) · WebRTC 4가지로 정리</p></li>
+      <li><span class="adr-no">013</span><p><b>채팅 파일 Base64 + MS SQL → S3</b>Base64로 원본보다 약 33% 커지던 파일을 DB에서 분리, DB에는 객체 URL만 저장</p></li>
+      <li><span class="adr-no">015</span><p><b>Notion API 연동 → 내부 구현으로 전환</b>관리자 API Key 정책상 플랫폼 통합이 불가함을 확인하고 Notionblock.js로 대체</p></li>
+    </ul>
+    <p class="lesson" style="margin-top:20px">예산 제약으로 남긴 공유 DB(MS SQL)는 As-Is 문서에 한계로 명시하고, 서비스별 DB 분리 · Redis 이벤트 통신 · 컨테이너화를 To-Be로 정리했습니다.</p>
 
     <ul class="repos small">
       <li><a href="https://github.com/TIMOA-MAIN"><b>TIMOA-MAIN</b><span>Organization · 13 저장소 · ADR 15건 (TIMOA_Docs)</span><i>Node.js · Java · Electron</i></a></li>
